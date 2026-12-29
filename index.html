@@ -1,7 +1,9 @@
-<!DOCTYPE html><html lang="pt-BR" class="dark bg-dark-surface"><head>
+<!DOCTYPE html><html lang="pt-BR" class="dark bg-dark-surface no-scrollbar"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSS Background Studio</title>
+  <link rel="icon" type="image/jpeg" href="../../images/site_icon.jpg">
+  <link rel="apple-touch-icon" href="../../images/site_icon.jpg">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="f0e1c8bb44e6d690===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -135,10 +137,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <style>
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     [hidden] { display: none !important; }
     * { scrollbar-width: thin; scrollbar-color: #424754 #0A0E16; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -199,10 +201,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
-<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container h-screen">
   <div id="root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
 
-  <script id="app-tsx" type="text/plain">
+  <script id="app-tsx" type="text/plain" data-stitch-original-script="15414df53716cbb0===../../images/site_icon.jpg">
     const { useState, useMemo, useEffect, useCallback } = React;
 
     // =========================================================================
@@ -1982,9 +1984,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <header className="sticky top-0 z-30 h-12 shrink-0 px-gutter-sm sm:px-gutter-lg border-b border-dark-outline-variant bg-dark-surface-container-low/95 backdrop-blur-sm flex items-center justify-between gap-gutter-xs sm:gap-gutter-md">
             {/* Left: Studio Mark + Title */}
             <div className="flex items-center gap-gutter-sm min-w-0">
-              <div className="w-7 h-7 rounded bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center shrink-0 text-dark-tertiary">
-                <StudioIcon name="logo" className="w-4 h-4" />
-              </div>
+              <img
+                src="https://lh3.googleusercontent.com/aida/ALJJyrAfVEaQ0pov1XYHSFc31OZxjE9UWrbkfZ6TeIUxbNKggd8QNb1upzkqNPJqjSZTm3RODQRipJyxfG2evi36xy3YeR1AMRQ15hkxl8xKWW9YHwsg_d81MLcqXpZktRJwBWebpZC_NIa7VBNYPLy5_C2Dk46LVnRcTezQbe-bpXVQarN0qVBXF6Sq5zqiT56gRZB6vOt3zKCcQtkeNorNJUbpk98x7bnVvKp6HVb7V1q9kzdj1g"
+                alt="CSS Background Studio"
+                className="w-7 h-7 rounded border border-dark-outline-variant object-cover shrink-0"
+              />
               <h1 className="hidden lg:block font-headline text-headline-md text-dark-on-surface whitespace-nowrap tracking-tight" data-design-text-token="headline-md">
                 CSS Background Studio
               </h1>
@@ -2322,9 +2326,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             {/* -------------------------------------------------------------
                 B) CENTER AREA — UNOBSTRUCTED PREVIEW STAGE + FLOATING HUD
                ------------------------------------------------------------- */}
-            <main className="flex-1 flex flex-col min-w-0 bg-dark-surface-container-lowest">
+            <main className="flex-1 flex flex-col min-w-0 bg-dark-surface-container-lowest lg:h-[calc(100vh-3rem)] lg:overflow-hidden">
               {/* Live Preview Canvas + Floating Bottom HUD Dock */}
-              <div className={`relative flex-1 p-gutter-md sm:p-gutter-xl pb-16 flex flex-col items-center justify-center min-h-[380px] overflow-hidden ${surfaceMode === 'light' && activePreset.supportsSurfaceToggle ? 'checkerboard-backdrop-light' : 'checkerboard-backdrop'}`}>
+              <div className={`relative flex-1 p-gutter-md sm:p-gutter-xl pb-16 flex flex-col items-center justify-center min-h-[340px] lg:min-h-0 overflow-hidden ${surfaceMode === 'light' && activePreset.supportsSurfaceToggle ? 'checkerboard-backdrop-light' : 'checkerboard-backdrop'}`}>
                 <div
                   className={`${aspectClasses[aspectRatio]} rounded-lg border border-dark-outline-variant shadow-2xl relative overflow-hidden transition-all duration-surface-enter`}
                   style={toReactStyle(generated)}
@@ -2483,7 +2487,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             {/* -------------------------------------------------------------
                 C) RIGHT SIDEBAR — PAINEL DE CUSTOMIZAÇÃO
                ------------------------------------------------------------- */}
-            <aside className={`${mobileDrawer === 'inspector' ? 'flex fixed top-12 bottom-0 right-0 z-40 w-80 max-w-[85vw] shadow-2xl overscroll-contain' : 'hidden'} lg:flex lg:sticky lg:top-12 lg:h-[calc(100vh-3rem)] lg:w-80 shrink-0 flex-col bg-dark-surface-container-low border-l border-dark-outline-variant overflow-y-auto overscroll-contain`}>
+            <aside className={`${mobileDrawer === 'inspector' ? 'flex fixed top-12 bottom-0 right-0 z-40 w-80 max-w-[85vw] shadow-2xl overscroll-contain' : 'hidden'} lg:flex lg:sticky lg:top-12 lg:h-[calc(100vh-3rem)] lg:w-80 shrink-0 flex-col bg-dark-surface-container-low border-l border-dark-outline-variant overflow-y-auto overscroll-contain no-scrollbar`}>
               <div className="p-gutter-lg border-b border-dark-outline-variant">
                 <div className="flex items-center justify-between gap-gutter-sm mb-1">
                   <h2 className="font-headline text-headline-md text-dark-on-surface">{activePreset.name}</h2>
