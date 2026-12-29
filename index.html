@@ -3,7 +3,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CSS Background Studio</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+  <script id="tailwind-config" data-stitch-original-src="f0e1c8bb44e6d690===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
 globalThis.tailwind.config = {
   darkMode: 'class',
@@ -200,7 +200,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 </head>
 <body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
-  <div id="root" class="min-h-screen flex flex-col"></div>
+  <div id="root" class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen"></div>
 
   <script id="app-tsx" type="text/plain">
     const { useState, useMemo, useEffect, useCallback } = React;
@@ -243,6 +243,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     interface GeneratedCSS {
       cssRules: Record<string, string>;
+      reactStyle: React.CSSProperties;
       keyframes?: string;
       cssText: string;
       htmlText: string;
@@ -746,8 +747,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           rules['background-color'] = baseBg;
           rules['background-image'] = `linear-gradient(${cfg.angle}deg, ${stops})`;
           if (cfg.scale !== 100 || cfg.speed > 0) {
-            const sz = Math.max(100, cfg.scale * 2);
+            const sz = cfg.speed > 0 ? Math.max(150, cfg.scale * 2) : cfg.scale;
             rules['background-size'] = `${sz}% ${sz}%`;
+            if (cfg.speed === 0) rules['background-position'] = 'center';
           }
           if (cfg.speed > 0) {
             const dur = Math.max(2, 16 - cfg.speed).toFixed(1);
@@ -758,19 +760,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         case 'radial-gradient': {
+          const sizeFactor = Math.max(0.25, cfg.size / 75);
           const stops = cols.map((c, idx) => {
-            const pct = cols.length === 1 ? 0 : Math.round((idx / (cols.length - 1)) * 100);
+            const pct = cols.length === 1 ? 0 : Math.round((idx / (cols.length - 1)) * 100 * sizeFactor);
             return `${rgba(c, op)} ${pct}%`;
           }).join(', ');
           rules['background-color'] = baseBg;
           rules['background-image'] = `radial-gradient(circle at 50% 45%, ${stops})`;
-          if (cfg.scale !== 100) {
-            rules['background-size'] = `${cfg.scale}% ${cfg.scale}%`;
+          if (cfg.scale !== 100 || cfg.speed > 0) {
+            const sz = cfg.speed > 0 ? Math.max(125, cfg.scale) : cfg.scale;
+            rules['background-size'] = `${sz}% ${sz}%`;
             rules['background-position'] = 'center';
           }
           if (cfg.speed > 0) {
             const dur = Math.max(2, 14 - cfg.speed).toFixed(1);
-            rules['background-size'] = '150% 150%';
             rules['animation'] = `bg-pulse ${dur}s ease-in-out infinite`;
             keyframes = `@keyframes bg-pulse {\n  0%, 100% { background-position: 30% 30%; }\n  50% { background-position: 70% 70%; }\n}`;
           }
@@ -799,7 +802,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const positions = [
             '15% 20%', '85% 25%', '75% 80%', '20% 85%', '50% 50%', '45% 15%'
           ];
-          const count = Math.min(cfg.count, Math.max(cols.length, 3));
+          const count = Math.max(2, Math.min(6, cfg.count));
           const spread = Math.round(40 + (cfg.intensity / 100) * 35);
           const layers: string[] = [];
           for (let i = 0; i < count; i++) {
@@ -810,8 +813,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           rules['background-color'] = baseBg;
           rules['background-image'] = layers.join(',\n    ');
           if (cfg.scale !== 100 || cfg.speed > 0) {
-            const sz = Math.max(100, cfg.scale);
+            const sz = cfg.speed > 0 ? Math.max(115, cfg.scale) : cfg.scale;
             rules['background-size'] = `${sz}% ${sz}%`;
+            if (cfg.speed === 0) rules['background-position'] = 'center';
           }
           if (cfg.speed > 0) {
             const dur = Math.max(3, 18 - cfg.speed).toFixed(1);
@@ -822,8 +826,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         case 'grid': {
-          const line = Math.max(1, Math.min(6, cfg.size));
           const step = Math.max(8, cfg.spacing);
+          const line = Math.max(1, Math.min(Math.max(6, Math.floor(step * 0.4)), cfg.size));
           rules['background-color'] = baseBg;
           rules['background-image'] =
             `linear-gradient(${cfg.rotation}deg, ${rgba(c0, op)} ${line}px, transparent ${line}px),\n    ` +
@@ -868,7 +872,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         case 'diagonal-lines': {
           const w = Math.max(1, cfg.size);
-          const step = Math.max(6, cfg.spacing);
+          const step = Math.max(w + 2, cfg.spacing);
           rules['background-color'] = baseBg;
           rules['background-image'] = `repeating-linear-gradient(${cfg.angle}deg, ${rgba(c0, op)}, ${rgba(c0, op)} ${w}px, transparent ${w}px, transparent ${step}px)`;
           if (cfg.speed > 0) {
@@ -899,12 +903,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         case 'triangles': {
           const sz = Math.max(18, Math.round(cfg.spacing * (cfg.scale / 100)));
           const half = Math.round(sz / 2);
+          const rot = cfg.rotation;
           rules['background-color'] = baseBg;
           rules['background-image'] =
-            `linear-gradient(135deg, ${rgba(c0, op)} 25%, transparent 25%),\n    ` +
-            `linear-gradient(225deg, ${rgba(c1, op)} 25%, transparent 25%),\n    ` +
-            `linear-gradient(45deg, ${rgba(c2, op * 0.8)} 25%, transparent 25%),\n    ` +
-            `linear-gradient(315deg, ${rgba(c0, op * 0.5)} 25%, transparent 25%)`;
+            `linear-gradient(${135 + rot}deg, ${rgba(c0, op)} 25%, transparent 25%),\n    ` +
+            `linear-gradient(${225 + rot}deg, ${rgba(c1, op)} 25%, transparent 25%),\n    ` +
+            `linear-gradient(${45 + rot}deg, ${rgba(c2, op * 0.8)} 25%, transparent 25%),\n    ` +
+            `linear-gradient(${315 + rot}deg, ${rgba(c0, op * 0.5)} 25%, transparent 25%)`;
           rules['background-position'] = `${half}px 0, ${half}px 0, 0 0, 0 0`;
           rules['background-size'] = `${sz}px ${sz}px`;
           break;
@@ -913,16 +918,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         case 'circles': {
           const sz = Math.max(20, cfg.spacing);
           const ring = Math.max(2, cfg.size);
+          const count = Math.max(2, Math.min(6, cfg.count));
+          const layers: string[] = [
+            `radial-gradient(circle, ${rgba(c0, op)} ${ring}px, transparent ${ring + 1}px)`
+          ];
+          const posList: string[] = ['0 0'];
+          for (let i = 1; i < count; i++) {
+            const c = cols[i % cols.length];
+            const radius = Math.round(sz * (0.22 + i * 0.12));
+            const offset = i % 2 === 1 ? `${Math.round(sz / 2)}px ${Math.round(sz / 2)}px` : '0 0';
+            layers.push(
+              `radial-gradient(circle, transparent ${radius}px, ${rgba(c, op * 0.7)} ${radius + 1}px, ${rgba(c, op * 0.7)} ${radius + ring}px, transparent ${radius + ring + 1}px)`
+            );
+            posList.push(offset);
+          }
           rules['background-color'] = baseBg;
-          rules['background-image'] =
-            `radial-gradient(circle, ${rgba(c0, op)} ${ring}px, transparent ${ring + 1}px),\n    ` +
-            `radial-gradient(circle, transparent ${Math.round(sz * 0.35)}px, ${rgba(c1, op * 0.7)} ${Math.round(sz * 0.35) + 1}px, ${rgba(c1, op * 0.7)} ${Math.round(sz * 0.35) + ring}px, transparent ${Math.round(sz * 0.35) + ring + 1}px)`;
+          rules['background-image'] = layers.join(',\n    ');
           rules['background-size'] = `${sz}px ${sz}px`;
-          rules['background-position'] = `0 0, ${Math.round(sz / 2)}px ${Math.round(sz / 2)}px`;
+          rules['background-position'] = posList.join(', ');
           if (cfg.speed > 0) {
             const dur = Math.max(2, 14 - cfg.speed).toFixed(1);
             rules['animation'] = `circle-drift ${dur}s linear infinite`;
-            keyframes = `@keyframes circle-drift {\n  0% { background-position: 0 0, ${Math.round(sz / 2)}px ${Math.round(sz / 2)}px; }\n  100% { background-position: ${sz}px ${sz}px, ${Math.round(sz * 1.5)}px ${Math.round(sz * 1.5)}px; }\n}`;
+            keyframes = `@keyframes circle-drift {\n  0% { background-position: ${posList.join(', ')}; }\n  100% { background-position: ${posList.map((_, idx) => idx % 2 === 1 ? `${Math.round(sz * 1.5)}px ${Math.round(sz * 1.5)}px` : `${sz}px ${sz}px`).join(', ')}; }\n}`;
           }
           break;
         }
@@ -930,13 +947,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         case 'hexagons': {
           const w = Math.max(20, Math.round(cfg.spacing * (cfg.scale / 100)));
           const h = Math.round(w * 1.732);
+          const band = Math.min(22, Math.max(4, Math.round(6 + cfg.size * 0.2)));
+          const hi = 100 - band;
           rules['background-color'] = baseBg;
           rules['background-image'] =
-            `linear-gradient(30deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
-            `linear-gradient(150deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
-            `linear-gradient(30deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
-            `linear-gradient(150deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
-            `linear-gradient(60deg, ${rgba(c1, op * 0.7)} 25%, transparent 25.5%, transparent 75%, ${rgba(c1, op * 0.7)} 75%, ${rgba(c1, op * 0.7)})`;
+            `linear-gradient(30deg, ${rgba(c0, op)} ${band}%, transparent ${band + 0.5}%, transparent ${hi - 0.5}%, ${rgba(c0, op)} ${hi}%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(150deg, ${rgba(c0, op)} ${band}%, transparent ${band + 0.5}%, transparent ${hi - 0.5}%, ${rgba(c0, op)} ${hi}%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(30deg, ${rgba(c0, op)} ${band}%, transparent ${band + 0.5}%, transparent ${hi - 0.5}%, ${rgba(c0, op)} ${hi}%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(150deg, ${rgba(c0, op)} ${band}%, transparent ${band + 0.5}%, transparent ${hi - 0.5}%, ${rgba(c0, op)} ${hi}%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(60deg, ${rgba(c1, op * 0.7)} ${Math.min(40, band * 2)}%, transparent ${Math.min(40.5, band * 2 + 0.5)}%, transparent ${Math.max(60, 100 - band * 2)}%, ${rgba(c1, op * 0.7)} ${Math.max(60, 100 - band * 2)}%, ${rgba(c1, op * 0.7)})`;
           rules['background-size'] = `${w}px ${h}px`;
           rules['background-position'] = `0 0, 0 0, ${Math.round(w / 2)}px ${Math.round(h / 2)}px, ${Math.round(w / 2)}px ${Math.round(h / 2)}px, 0 0`;
           break;
@@ -953,11 +972,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         case 'abstract-shapes': {
           const sz = Math.max(32, Math.round(cfg.spacing * 2 * (cfg.scale / 100)));
+          const count = Math.max(2, Math.min(6, cfg.count));
+          const rad = Math.min(46, Math.max(4, Math.round(cfg.size * 0.55)));
+          const layers: string[] = [
+            `radial-gradient(circle at 20% 25%, ${rgba(c0, op)} 0%, ${rgba(c0, op)} ${rad}%, transparent ${rad + 1}%)`,
+            `conic-gradient(from ${cfg.rotation}deg at 75% 70%, ${rgba(c1, op)} 0deg 120deg, transparent 120deg 360deg)`
+          ];
+          if (count >= 3) {
+            layers.push(`linear-gradient(${cfg.angle}deg, ${rgba(c2, op * 0.45)} 25%, transparent 25%)`);
+          }
+          if (count >= 4) {
+            layers.push(`radial-gradient(circle at 80% 20%, ${rgba(c3, op * 0.6)} 0%, ${rgba(c3, op * 0.6)} ${Math.max(4, Math.round(rad * 0.45))}%, transparent ${Math.max(5, Math.round(rad * 0.45) + 1)}%)`);
+          }
+          if (count >= 5) {
+            layers.push(`conic-gradient(from ${(cfg.rotation + 140) % 360}deg at 25% 78%, ${rgba(cols[4 % cols.length], op * 0.55)} 0deg 90deg, transparent 90deg 360deg)`);
+          }
+          if (count >= 6) {
+            layers.push(`linear-gradient(${(cfg.angle + 90) % 360}deg, transparent 65%, ${rgba(c0, op * 0.35)} 65%)`);
+          }
           rules['background-color'] = baseBg;
-          rules['background-image'] =
-            `radial-gradient(circle at 20% 25%, ${rgba(c0, op)} 0%, ${rgba(c0, op)} ${Math.min(35, cfg.size * 0.5)}%, transparent ${Math.min(36, cfg.size * 0.5 + 1)}%)\n    ,` +
-            `conic-gradient(from ${cfg.rotation}deg at 75% 70%, ${rgba(c1, op)} 0deg 120deg, transparent 120deg 360deg),\n    ` +
-            `linear-gradient(${cfg.angle}deg, ${rgba(c2, op * 0.45)} 25%, transparent 25%)`;
+          rules['background-image'] = layers.join(',\n    ');
           rules['background-size'] = `${sz}px ${sz}px`;
           break;
         }
@@ -999,40 +1033,59 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         case 'halftone': {
           const r = Math.max(1, cfg.size);
           const step = Math.max(8, cfg.spacing);
+          const offsetX = Math.round((step / 2) + (cfg.rotation / 360) * (step / 2));
+          const offsetY = Math.round((step / 2) - (cfg.rotation / 360) * (step / 4));
           rules['background-color'] = baseBg;
           rules['background-image'] =
             `radial-gradient(${rgba(c0, op)} ${r}px, transparent ${r + 1}px),\n    ` +
             `radial-gradient(${rgba(c1, op * 0.75)} ${Math.max(1, r - 1)}px, transparent ${r}px)`;
           rules['background-size'] = `${step}px ${step}px`;
-          rules['background-position'] = `0 0, ${Math.round(step / 2)}px ${Math.round(step / 2)}px`;
+          rules['background-position'] = `0 0, ${offsetX}px ${offsetY}px`;
           break;
         }
 
         case 'aurora': {
           const spread = Math.round(45 + (cfg.intensity / 100) * 30);
-          const sz = Math.max(100, cfg.scale);
+          const sz = cfg.speed > 0 ? Math.max(120, cfg.scale) : cfg.scale;
+          const count = Math.max(2, Math.min(6, cfg.count));
+          const auroraCoords = [
+            ['80% 50%', '20% 25%'],
+            ['70% 60%', '80% 30%'],
+            ['90% 55%', '50% 80%'],
+            ['65% 45%', '35% 60%'],
+            ['75% 50%', '65% 20%'],
+            ['85% 45%', '15% 75%'],
+          ];
+          const layers: string[] = [
+            `linear-gradient(${cfg.angle}deg, ${rgba(c0, op * 0.25)} 0%, transparent 55%)`
+          ];
+          for (let i = 0; i < count; i++) {
+            const c = cols[i % cols.length];
+            const [ellipseSz, pos] = auroraCoords[i % auroraCoords.length];
+            layers.push(`radial-gradient(ellipse ${ellipseSz} at ${pos}, ${rgba(c, op * 0.85)} 0%, transparent ${spread}%)`);
+          }
           rules['background-color'] = baseBg;
-          rules['background-image'] =
-            `radial-gradient(ellipse 80% 50% at 20% 25%, ${rgba(c0, op * 0.85)} 0%, transparent ${spread}%),\n    ` +
-            `radial-gradient(ellipse 70% 60% at 80% 30%, ${rgba(c1, op * 0.8)} 0%, transparent ${spread}%),\n    ` +
-            `radial-gradient(ellipse 90% 55% at 50% 80%, ${rgba(c2, op * 0.75)} 0%, transparent ${spread}%)`;
+          rules['background-image'] = layers.join(',\n    ');
           rules['background-size'] = `${sz}% ${sz}%`;
           if (cfg.speed > 0) {
             const dur = Math.max(3, 18 - cfg.speed).toFixed(1);
             rules['animation'] = `aurora-flow ${dur}s ease-in-out infinite alternate`;
             keyframes = `@keyframes aurora-flow {\n  0% { background-position: 0% 20%; }\n  100% { background-position: 100% 80%; }\n}`;
+          } else {
+            rules['background-position'] = 'center';
           }
           break;
         }
 
         case 'blobs': {
-          const count = Math.min(cfg.count, 5);
-          const blobSize = Math.round(25 + (cfg.size / 100) * 35);
-          const coords = ['22% 28%', '78% 24%', '68% 76%', '25% 78%', '50% 50%'];
+          const count = Math.max(2, Math.min(6, cfg.count));
+          const blobSize = Math.round(20 + (cfg.size / 100) * 35);
+          const feather = Math.max(4, Math.round((cfg.intensity / 100) * 28));
+          const coords = ['22% 28%', '78% 24%', '68% 76%', '25% 78%', '50% 50%', '82% 55%'];
           const layers: string[] = [];
           for (let i = 0; i < count; i++) {
             const c = cols[i % cols.length];
-            layers.push(`radial-gradient(circle at ${coords[i]}, ${rgba(c, op)} 0%, transparent ${blobSize}%)`);
+            layers.push(`radial-gradient(circle at ${coords[i]}, ${rgba(c, op)} 0%, ${rgba(c, op * 0.45)} ${Math.max(5, blobSize - feather)}%, transparent ${blobSize + feather}%)`);
           }
           rules['background-color'] = baseBg;
           rules['background-image'] = layers.join(',\n    ');
@@ -1046,45 +1099,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
 
         case 'colorful-waves': {
-          const sz = Math.max(100, cfg.scale);
+          const sz = cfg.speed > 0 ? Math.max(120, cfg.scale) : cfg.scale;
+          const count = Math.max(2, Math.min(6, cfg.count));
+          const waveAlpha = op * (0.45 + (cfg.intensity / 100) * 0.55);
+          const waveDefs = [
+            `linear-gradient(${cfg.angle}deg, ${rgba(c0, waveAlpha * 0.85)} 0%, transparent 55%)`,
+            `radial-gradient(ellipse 110% 60% at 50% 100%, ${rgba(c1, waveAlpha)} 0%, transparent 65%)`,
+            `radial-gradient(ellipse 90% 50% at 80% 10%, ${rgba(c2, waveAlpha * 0.85)} 0%, transparent 60%)`,
+            `radial-gradient(ellipse 85% 45% at 20% 60%, ${rgba(c3, waveAlpha * 0.8)} 0%, transparent 58%)`,
+            `radial-gradient(ellipse 95% 50% at 75% 80%, ${rgba(c0, waveAlpha * 0.7)} 0%, transparent 62%)`,
+            `linear-gradient(${(cfg.angle + 180) % 360}deg, ${rgba(c1, waveAlpha * 0.5)} 0%, transparent 45%)`,
+          ];
           rules['background-color'] = baseBg;
-          rules['background-image'] =
-            `linear-gradient(${cfg.angle}deg, ${rgba(c0, op * 0.85)} 0%, transparent 55%),\n    ` +
-            `radial-gradient(ellipse 110% 60% at 50% 100%, ${rgba(c1, op)} 0%, transparent 65%),\n    ` +
-            `radial-gradient(ellipse 90% 50% at 80% 10%, ${rgba(c2, op * 0.85)} 0%, transparent 60%)`;
+          rules['background-image'] = waveDefs.slice(0, count).join(',\n    ');
           rules['background-size'] = `${sz}% ${sz}%`;
           if (cfg.speed > 0) {
             const dur = Math.max(3, 16 - cfg.speed).toFixed(1);
             rules['animation'] = `wave-shift ${dur}s ease-in-out infinite alternate`;
             keyframes = `@keyframes wave-shift {\n  0% { background-position: 0% 50%; }\n  100% { background-position: 100% 50%; }\n}`;
+          } else {
+            rules['background-position'] = 'center';
           }
           break;
         }
 
         case 'liquid-shapes': {
-          const sz = Math.max(100, cfg.scale);
-          const hard = Math.round(28 + (cfg.intensity / 100) * 18);
+          const sz = cfg.speed > 0 ? Math.max(120, cfg.scale) : cfg.scale;
+          const hard = Math.round(14 + (cfg.size / 80) * 28 + (cfg.intensity / 100) * 12);
+          const count = Math.max(2, Math.min(6, cfg.count));
+          const liquidDefs = [
+            `radial-gradient(circle at 30% 35%, ${rgba(c0, op)} 0%, ${rgba(c0, op * 0.5)} ${Math.max(4, hard - 10)}%, transparent ${hard + 14}%)`,
+            `radial-gradient(circle at 72% 65%, ${rgba(c1, op)} 0%, ${rgba(c1, op * 0.5)} ${Math.max(4, hard - 8)}%, transparent ${hard + 16}%)`,
+            `conic-gradient(from ${cfg.rotation}deg at 50% 50%, ${rgba(c2, op * 0.4)} 0deg, transparent 180deg, ${rgba(c0, op * 0.35)} 360deg)`,
+            `radial-gradient(circle at 78% 24%, ${rgba(c3, op * 0.8)} 0%, ${rgba(c3, op * 0.4)} ${Math.max(4, hard - 12)}%, transparent ${hard + 10}%)`,
+            `radial-gradient(circle at 22% 78%, ${rgba(c2, op * 0.75)} 0%, transparent ${hard + 12}%)`,
+            `radial-gradient(circle at 50% 18%, ${rgba(c0, op * 0.6)} 0%, transparent ${hard + 8}%)`,
+          ];
           rules['background-color'] = baseBg;
-          rules['background-image'] =
-            `radial-gradient(circle at 30% 35%, ${rgba(c0, op)} 0%, ${rgba(c0, op * 0.5)} ${hard - 10}%, transparent ${hard + 14}%),\n    ` +
-            `radial-gradient(circle at 72% 65%, ${rgba(c1, op)} 0%, ${rgba(c1, op * 0.5)} ${hard - 8}%, transparent ${hard + 16}%),\n    ` +
-            `conic-gradient(from ${cfg.rotation}deg at 50% 50%, ${rgba(c2, op * 0.4)} 0deg, transparent 180deg, ${rgba(c0, op * 0.35)} 360deg)`;
+          rules['background-image'] = liquidDefs.slice(0, count).join(',\n    ');
           rules['background-size'] = `${sz}% ${sz}%`;
           if (cfg.speed > 0) {
             const dur = Math.max(3, 15 - cfg.speed).toFixed(1);
             rules['animation'] = `liquid-morph ${dur}s ease-in-out infinite alternate`;
             keyframes = `@keyframes liquid-morph {\n  0% { background-position: 10% 10%; }\n  100% { background-position: 90% 90%; }\n}`;
+          } else {
+            rules['background-position'] = 'center';
           }
           break;
         }
 
         case 'glow-effects': {
-          const r = Math.round(30 + (cfg.size / 100) * 35);
+          const r = Math.round(25 + (cfg.size / 100) * 40);
+          const count = Math.max(2, Math.min(6, cfg.count));
+          const glowAlpha = op * (0.4 + (cfg.intensity / 100) * 0.6);
+          const glowCoords = ['50% 0%', '15% 85%', '85% 75%', '20% 25%', '80% 25%', '50% 50%'];
+          const layers: string[] = [];
+          for (let i = 0; i < count; i++) {
+            const c = cols[i % cols.length];
+            const mult = i === 0 ? 0.95 : 0.72;
+            layers.push(`radial-gradient(circle at ${glowCoords[i]}, ${rgba(c, glowAlpha * mult)} 0%, transparent ${r}%)`);
+          }
           rules['background-color'] = baseBg;
-          rules['background-image'] =
-            `radial-gradient(circle at 50% 0%, ${rgba(c0, op * 0.9)} 0%, transparent ${r}%),\n    ` +
-            `radial-gradient(circle at 15% 85%, ${rgba(c1, op * 0.7)} 0%, transparent ${r}%),\n    ` +
-            `radial-gradient(circle at 85% 75%, ${rgba(c2, op * 0.65)} 0%, transparent ${r}%)`;
+          rules['background-image'] = layers.join(',\n    ');
           if (cfg.speed > 0) {
             const dur = Math.max(2, 14 - cfg.speed).toFixed(1);
             rules['background-size'] = '125% 125%';
@@ -1116,6 +1192,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       });
 
+      const reactStyle: React.CSSProperties = {};
+      Object.entries(rules).forEach(([k, v]) => {
+        const camel = k.replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+        (reactStyle as Record<string, string>)[camel] = v;
+      });
+
       const cssBody = Object.entries(normalizedRules)
         .map(([k, v]) => `  ${k}: ${v};`)
         .join('\n');
@@ -1123,34 +1205,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const cssText = `.custom-background {\n${cssBody}\n}${keyframes ? `\n\n${keyframes}` : ''}`;
       const htmlText = `<div class="custom-background"></div>\n\n<style>\n${cssText}\n</style>`;
 
-      return { cssRules: normalizedRules, keyframes, cssText, htmlText };
-    }
-
-    // Monta o CSS copiado apenas com o que foi escolhido
-    function buildSnippet(
-      gen: GeneratedCSS,
-      options: { excluded?: string[]; withClass?: boolean } = {}
-    ): string {
-      const excluded = options.excluded || [];
-      const lines = Object.entries(gen.cssRules)
-        .filter(([k]) => !excluded.includes(k))
-        .map(([k, v]) => `${k}: ${v};`);
-      let body = lines.join('\n');
-      if (options.withClass && body) {
-        body = `.custom-background {\n${lines.map(l => '  ' + l).join('\n')}\n}`;
-      }
-      const kf = gen.keyframes && !excluded.includes('@keyframes') ? gen.keyframes : '';
-      return [body, kf].filter(Boolean).join('\n\n');
+      return { cssRules: normalizedRules, reactStyle, keyframes, cssText, htmlText };
     }
 
     // Convert generated rules to React inline style object
     function toReactStyle(gen: GeneratedCSS): React.CSSProperties {
-      const style: Record<string, string> = {};
-      Object.entries(gen.cssRules).forEach(([k, v]) => {
-        const camel = k.replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
-        style[camel] = v;
-      });
-      return style as React.CSSProperties;
+      return gen.reactStyle;
     }
 
     // =========================================================================
@@ -1654,9 +1714,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const [isCodeExpanded, setIsCodeExpanded] = useState<boolean>(true);
       const [wrapCode, setWrapCode] = useState<boolean>(true);
       const [copied, setCopied] = useState<boolean>(false);
-      const [isCopyMenuOpen, setIsCopyMenuOpen] = useState<boolean>(false);
-      const [copyExcluded, setCopyExcluded] = useState<string[]>([]);
-      const [copyWithClass, setCopyWithClass] = useState<boolean>(false);
       const [mobileDrawer, setMobileDrawer] = useState<'none' | 'library' | 'inspector'>('none');
       const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
       const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
@@ -1690,15 +1747,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
           if (e.key === 'Escape') {
-            if (isCopyMenuOpen) setIsCopyMenuOpen(false);
-            else if (isGalleryOpen) setIsGalleryOpen(false);
+            if (isGalleryOpen) setIsGalleryOpen(false);
             else if (isExportModalOpen) setIsExportModalOpen(false);
             else if (isFullscreen) setIsFullscreen(false);
           }
         };
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
-      }, [isFullscreen, isExportModalOpen, isGalleryOpen, isCopyMenuOpen]);
+      }, [isFullscreen, isExportModalOpen, isGalleryOpen]);
 
       const activePreset = useMemo(
         () => PRESETS.find(p => p.id === activePresetId) || PRESETS[0],
@@ -1819,14 +1875,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         [favorites, activePresetId, config]
       );
 
-      const copyKeys = [...Object.keys(generated.cssRules), ...(generated.keyframes ? ['@keyframes'] : [])];
-      const copySnippet = buildSnippet(generated, { excluded: copyExcluded, withClass: copyWithClass });
-      const toggleCopyKey = (key: string) =>
-        setCopyExcluded(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]);
-
       const handleCopy = async () => {
-        const text = codeTab === 'css' ? copySnippet : generated.htmlText;
-        setIsCopyMenuOpen(false);
+        const text = codeTab === 'css' ? generated.cssText : generated.htmlText;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(text);
@@ -2408,58 +2458,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <span>Baixar .{codeTab === 'css' ? 'css' : 'html'}</span>
                     </button>
 
-                    <div className="relative shrink-0">
                     <button
                       data-component-id="button-primary"
                       data-component-type="button"
                       data-component-variant="primary"
                       type="button"
-                      onClick={() => codeTab === 'css' ? setIsCopyMenuOpen(v => !v) : handleCopy()}
-                      aria-expanded={codeTab === 'css' ? isCopyMenuOpen : undefined}
+                      onClick={handleCopy}
                       className="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm transition-opacity whitespace-nowrap shrink-0"
                     >
                       <StudioIcon name={copied ? 'check' : 'copy'} className="w-3.5 h-3.5" />
                       <span data-design-text-token="label-sm">{copied ? 'Copiado!' : 'Copiar código'}</span>
-                      {codeTab === 'css' && <StudioIcon name="chevronDown" className="w-3 h-3" />}
                     </button>
-
-                      {isCopyMenuOpen && codeTab === 'css' && (
-                        <>
-                          <div className="fixed inset-0 z-10" onClick={() => setIsCopyMenuOpen(false)} aria-hidden="true" />
-                          <div className="absolute bottom-full right-0 mb-2 z-20 w-60 p-gutter-sm rounded-lg bg-dark-surface-container border border-dark-outline-variant shadow-2xl flex flex-col gap-1">
-                            <span className="px-1 font-label text-label-sm uppercase tracking-wider text-dark-outline">O que copiar</span>
-                            {copyKeys.map(key => (
-                              <label key={key} className="flex items-center gap-2 px-1 py-1 rounded-sm hover:bg-dark-surface-container-high cursor-pointer">
-                                <input
-                                  type="checkbox"
-                                  checked={!copyExcluded.includes(key)}
-                                  onChange={() => toggleCopyKey(key)}
-                                  className="rounded-sm bg-dark-surface-container-lowest border-dark-outline text-dark-primary-container"
-                                />
-                                <span className="font-mono text-mono-sm text-dark-on-surface">{key}</span>
-                              </label>
-                            ))}
-                            <label className="flex items-center gap-2 px-1 py-1 mt-1 border-t border-dark-outline-variant cursor-pointer">
-                              <input
-                                type="checkbox"
-                                checked={copyWithClass}
-                                onChange={() => setCopyWithClass(v => !v)}
-                                className="rounded-sm bg-dark-surface-container-lowest border-dark-outline text-dark-primary-container"
-                              />
-                              <span className="font-label text-label-sm text-dark-on-surface-variant">Incluir nome da classe</span>
-                            </label>
-                            <button
-                              type="button"
-                              onClick={handleCopy}
-                              disabled={!copySnippet}
-                              className="mt-1 px-gutter-md py-1.5 rounded bg-dark-primary text-dark-on-primary font-label text-label-sm hover:opacity-90 disabled:opacity-40"
-                            >
-                              Copiar selecionado
-                            </button>
-                          </div>
-                        </>
-                      )}
-                    </div>
                   </div>
                 </div>
 
@@ -2981,7 +2990,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      try { navigator.clipboard.writeText(buildSnippet(fullGen)); } catch {}
+                                      try { navigator.clipboard.writeText(fullGen.cssText); } catch {}
                                       setGalleryCopiedId(ex.id);
                                       setTimeout(() => setGalleryCopiedId(curr => curr === ex.id ? null : curr), 1600);
                                     }}
