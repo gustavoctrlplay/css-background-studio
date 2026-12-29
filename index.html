@@ -735,9 +735,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const c2 = cols[2] || cols[0];
       const c3 = cols[3] || cols[1] || cols[0];
       const op = cfg.opacity / 100;
-      const baseBg = preset.supportsSurfaceToggle
-        ? (surfaceMode === 'light' ? '#F1F5F9' : '#0A0E16')
-        : cfg.baseColor;
+      const baseBg = cfg.baseColor;
 
       const rules: Record<string, string> = {};
       let keyframes: string | undefined;
@@ -2378,7 +2376,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                       <span className="w-px h-4 bg-dark-outline-variant shrink-0" aria-hidden="true" />
                       <button
                         type="button"
-                        onClick={() => setSurfaceMode(m => m === 'dark' ? 'light' : 'dark')}
+                        onClick={() => {
+                          const next = surfaceMode === 'dark' ? 'light' : 'dark';
+                          setSurfaceMode(next);
+                          setConfig(prev => ({ ...prev, baseColor: next === 'light' ? '#F1F5F9' : '#0A0E16' }));
+                        }}
                         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high whitespace-nowrap shrink-0"
                         title="Alternar base clara/escura"
                       >
@@ -2621,21 +2623,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     ))}
                   </div>
 
-                  {!activePreset.supportsSurfaceToggle && (
-                    <div className="flex items-center justify-between gap-gutter-sm pt-1">
-                      <span className="font-label text-label-sm text-dark-on-surface-variant">Cor base (fundo)</span>
-                      <div className="flex items-center gap-gutter-xs">
-                        <input
-                          type="color"
-                          value={config.baseColor}
-                          onChange={e => setConfig(prev => ({ ...prev, baseColor: e.target.value.toUpperCase() }))}
-                          aria-label="Cor base de fundo"
-                          className="w-6 h-6 rounded-sm"
-                        />
-                        <span className="font-mono text-mono-sm text-dark-on-surface">{config.baseColor}</span>
-                      </div>
+                  <div className="flex flex-col gap-1.5 pt-1">
+                    <span className="font-label text-label-sm text-dark-on-surface-variant">Cor base (fundo)</span>
+                    <div className="flex items-center gap-1.5 p-1 rounded bg-dark-surface-container border border-dark-outline-variant/60">
+                      <input
+                        type="color"
+                        value={/^#[0-9A-Fa-f]{6}$/.test(config.baseColor) ? config.baseColor : '#0A0E16'}
+                        onChange={e => setConfig(prev => ({ ...prev, baseColor: e.target.value.toUpperCase() }))}
+                        aria-label="Cor base de fundo"
+                        className="w-6 h-6 rounded-sm shrink-0"
+                      />
+                      <input
+                        type="text"
+                        value={config.baseColor}
+                        onChange={e => setConfig(prev => ({ ...prev, baseColor: e.target.value.toUpperCase() }))}
+                        maxLength={7}
+                        aria-label="Código hexadecimal da cor base"
+                        className="w-full min-w-0 px-2 py-1 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant/60 text-dark-on-surface font-mono text-mono-sm focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                      />
                     </div>
-                  )}
+                  </div>
                 </section>
 
                 {/* Dynamic Property Sliders */}
