@@ -1,0 +1,3004 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark bg-dark-surface"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Background Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0058BE',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2170E4',
+        'light-on-primary-container': '#FEFCFF',
+        'light-secondary': '#6B38D4',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8455EF',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#006577',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#008096',
+        'light-on-tertiary-container': '#F9FDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#181C24',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D7DAE5',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FF',
+        'light-surface-container': '#EBEDFA',
+        'light-surface-container-high': '#E5E8F4',
+        'light-surface-container-highest': '#DFE2EE',
+        'light-on-surface': '#181C24',
+        'light-surface-variant': '#DEE2F2',
+        'light-on-surface-variant': '#424754',
+        'light-outline': '#727785',
+        'light-outline-variant': '#C2C6D6',
+        'dark-primary': '#ADC6FF',
+        'dark-on-primary': '#002E6A',
+        'dark-primary-container': '#4D8EFF',
+        'dark-on-primary-container': '#001C46',
+        'dark-secondary': '#D0BCFF',
+        'dark-on-secondary': '#3C0091',
+        'dark-secondary-container': '#571BC1',
+        'dark-on-secondary-container': '#C4ABFF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#009EB9',
+        'dark-on-tertiary-container': '#002229',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F131C',
+        'dark-on-background': '#DFE2EE',
+        'dark-surface': '#0F131C',
+        'dark-surface-dim': '#0A0E16',
+        'dark-surface-bright': '#353942',
+        'dark-surface-container-lowest': '#0A0E16',
+        'dark-surface-container-low': '#181C24',
+        'dark-surface-container': '#1C2028',
+        'dark-surface-container-high': '#262A33',
+        'dark-surface-container-highest': '#31353E',
+        'dark-on-surface': '#DFE2EE',
+        'dark-surface-variant': '#424754',
+        'dark-on-surface-variant': '#C2C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424754',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; scrollbar-color: #424754 #0A0E16; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #262A33;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #ADC6FF;
+      border: 2px solid #0A0E16;
+      cursor: pointer;
+      transition: transform 100ms ease-out, background-color 100ms ease-out;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: #4CD7F6;
+    }
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid #424754;
+      border-radius: 4px;
+    }
+    .checkerboard-backdrop {
+      background-color: #0A0E16;
+      background-image:
+        linear-gradient(45deg, #141923 25%, transparent 25%),
+        linear-gradient(-45deg, #141923 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #141923 75%),
+        linear-gradient(-45deg, transparent 75%, #141923 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+    .checkerboard-backdrop-light {
+      background-color: #E5E8F4;
+      background-image:
+        linear-gradient(45deg, #D7DAE5 25%, transparent 25%),
+        linear-gradient(-45deg, #D7DAE5 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #D7DAE5 75%),
+        linear-gradient(-45deg, transparent 75%, #D7DAE5 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+  </style>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+  <div id="root" class="min-h-screen flex flex-col"></div>
+
+  <script id="app-tsx" type="text/plain">
+    const { useState, useMemo, useEffect, useCallback } = React;
+
+    // =========================================================================
+    // TYPES & INTERFACES
+    // =========================================================================
+    type CategoryId = 'gradients' | 'patterns' | 'geometric' | 'textures' | 'creative';
+    type ControlKey = 'count' | 'size' | 'spacing' | 'opacity' | 'rotation' | 'angle' | 'intensity' | 'scale' | 'speed';
+    type AspectRatio = 'free' | '16:9' | '4:3' | '1:1' | '9:16';
+    type CodeTab = 'css' | 'html';
+    type ExportFormat = 'css' | 'css-vars' | 'scss' | 'tailwind' | 'react' | 'html';
+    type SidebarTab = 'styles' | 'examples' | 'favorites';
+
+    interface BackgroundConfig {
+      colors: string[];
+      baseColor: string;
+      count: number;
+      size: number;
+      spacing: number;
+      opacity: number;
+      rotation: number;
+      angle: number;
+      intensity: number;
+      scale: number;
+      speed: number;
+    }
+
+    interface PresetDefinition {
+      id: string;
+      name: string;
+      category: CategoryId;
+      description: string;
+      controls: ControlKey[];
+      minColors: number;
+      maxColors: number;
+      supportsSurfaceToggle: boolean;
+      defaults: BackgroundConfig;
+    }
+
+    interface GeneratedCSS {
+      cssRules: Record<string, string>;
+      keyframes?: string;
+      cssText: string;
+      htmlText: string;
+    }
+
+    type TemplateTag = 'SaaS Hero' | 'Dashboard' | 'Landing Page' | 'DevDocs' | 'Auth & Cards';
+
+    interface CuratedExample {
+      id: string;
+      title: string;
+      subtitle: string;
+      tag: TemplateTag;
+      surface?: 'dark' | 'light';
+      presetId: string;
+      config: BackgroundConfig;
+    }
+
+    interface FavoriteItem {
+      id: string;
+      name: string;
+      presetId: string;
+      config: BackgroundConfig;
+      createdAt: number;
+    }
+
+    // =========================================================================
+    // COLOR HELPERS
+    // =========================================================================
+    function hexToRgb(hex: string): { r: number; g: number; b: number } {
+      const clean = hex.replace('#', '');
+      const full = clean.length === 3
+        ? clean.split('').map(c => c + c).join('')
+        : clean.padEnd(6, '0').slice(0, 6);
+      const num = parseInt(full, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255,
+      };
+    }
+
+    function rgba(hex: string, alpha: number): string {
+      const { r, g, b } = hexToRgb(hex);
+      const a = Math.max(0, Math.min(1, Number(alpha.toFixed(2))));
+      return `rgba(${r}, ${g}, ${b}, ${a})`;
+    }
+
+    function hslToHex(h: number, s: number, l: number): string {
+      const hue = ((h % 360) + 360) % 360;
+      const sat = Math.max(0, Math.min(100, s)) / 100;
+      const lig = Math.max(0, Math.min(100, l)) / 100;
+      const a = sat * Math.min(lig, 1 - lig);
+      const f = (n: number) => {
+        const k = (n + hue / 30) % 12;
+        const color = lig - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, '0');
+      };
+      return `#${f(0)}${f(8)}${f(4)}`.toUpperCase();
+    }
+
+    function generateHarmoniousPalette(count: number): string[] {
+      const baseHue = Math.floor(Math.random() * 360);
+      const schemes = [0, 35, 145, 210, 270];
+      const colors: string[] = [];
+      for (let i = 0; i < count; i++) {
+        const h = (baseHue + schemes[i % schemes.length] + i * 28) % 360;
+        const s = 68 + (i % 3) * 10;
+        const l = 48 + (i % 2) * 14;
+        colors.push(hslToHex(h, s, l));
+      }
+      return colors;
+    }
+
+    // =========================================================================
+    // CATEGORIES & 24 PRESETS
+    // =========================================================================
+    const CATEGORIES: { id: CategoryId; label: string; icon: string }[] = [
+      { id: 'gradients', label: 'Gradients', icon: 'gradient' },
+      { id: 'patterns', label: 'Patterns', icon: 'grid_on' },
+      { id: 'geometric', label: 'Geometric', icon: 'hexagon' },
+      { id: 'textures', label: 'Textures', icon: 'grain' },
+      { id: 'creative', label: 'Creative', icon: 'auto_awesome' },
+    ];
+
+    const PRESETS: PresetDefinition[] = [
+      // GRADIENTS (4)
+      {
+        id: 'linear-gradient',
+        name: 'Linear Gradient',
+        category: 'gradients',
+        description: 'Transição direcional suave entre múltiplas paradas de cor.',
+        controls: ['angle', 'opacity', 'scale', 'speed'],
+        minColors: 2,
+        maxColors: 6,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#1D4ED8', '#7C3AED', '#06B6D4'], baseColor: '#0A0E16', count: 3, size: 100, spacing: 20, opacity: 100, rotation: 0, angle: 135, intensity: 70, scale: 100, speed: 0 },
+      },
+      {
+        id: 'radial-gradient',
+        name: 'Radial Gradient',
+        category: 'gradients',
+        description: 'Irradiação concêntrica com profundidade luminosa.',
+        controls: ['size', 'scale', 'opacity', 'speed'],
+        minColors: 2,
+        maxColors: 5,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#06B6D4', '#3B82F6', '#0F172A'], baseColor: '#0A0E16', count: 3, size: 75, spacing: 20, opacity: 100, rotation: 0, angle: 0, intensity: 80, scale: 110, speed: 0 },
+      },
+      {
+        id: 'conic-gradient',
+        name: 'Conic Gradient',
+        category: 'gradients',
+        description: 'Espectro angular em rotação contínua ao redor do centro.',
+        controls: ['angle', 'rotation', 'opacity', 'speed'],
+        minColors: 2,
+        maxColors: 6,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#3B82F6', '#8B5CF6', '#06B6D4', '#3B82F6'], baseColor: '#0A0E16', count: 4, size: 100, spacing: 20, opacity: 100, rotation: 45, angle: 0, intensity: 80, scale: 100, speed: 0 },
+      },
+      {
+        id: 'mesh-gradient',
+        name: 'Mesh Gradient',
+        category: 'gradients',
+        description: 'Malha orgânica de múltiplos focos radiais sobrepostos.',
+        controls: ['count', 'intensity', 'scale', 'opacity', 'speed'],
+        minColors: 3,
+        maxColors: 6,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#2563EB', '#7C3AED', '#06B6D4', '#4F46E5'], baseColor: '#0A0E16', count: 4, size: 65, spacing: 25, opacity: 90, rotation: 15, angle: 45, intensity: 75, scale: 120, speed: 4 },
+      },
+
+      // PATTERNS (6)
+      {
+        id: 'grid',
+        name: 'Grid',
+        category: 'patterns',
+        description: 'Grade ortogonal precisa para interfaces técnicas e blueprints.',
+        controls: ['size', 'spacing', 'opacity', 'rotation'],
+        minColors: 1,
+        maxColors: 2,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#3B82F6', '#06B6D4'], baseColor: '#0A0E16', count: 2, size: 1, spacing: 32, opacity: 35, rotation: 0, angle: 0, intensity: 50, scale: 100, speed: 0 },
+      },
+      {
+        id: 'dots',
+        name: 'Dots',
+        category: 'patterns',
+        description: 'Matriz de pontos minimalista gerada com radial-gradient.',
+        controls: ['size', 'spacing', 'opacity', 'scale'],
+        minColors: 1,
+        maxColors: 2,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#4CD7F6', '#8B5CF6'], baseColor: '#0A0E16', count: 2, size: 2, spacing: 24, opacity: 55, rotation: 0, angle: 0, intensity: 60, scale: 100, speed: 0 },
+      },
+      {
+        id: 'stripes',
+        name: 'Stripes',
+        category: 'patterns',
+        description: 'Listras rítmicas com ângulo e espessura configuráveis.',
+        controls: ['size', 'spacing', 'angle', 'opacity', 'speed'],
+        minColors: 2,
+        maxColors: 4,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#3B82F6', '#1E293B'], baseColor: '#0A0E16', count: 2, size: 12, spacing: 24, opacity: 80, rotation: 0, angle: 90, intensity: 60, scale: 100, speed: 0 },
+      },
+      {
+        id: 'checkerboard',
+        name: 'Checkerboard',
+        category: 'patterns',
+        description: 'Tabuleiro geométrico clássico com conic-gradient puro.',
+        controls: ['spacing', 'opacity', 'rotation', 'scale'],
+        minColors: 2,
+        maxColors: 2,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#1E293B', '#0F172A'], baseColor: '#0A0E16', count: 2, size: 20, spacing: 40, opacity: 90, rotation: 0, angle: 0, intensity: 50, scale: 100, speed: 0 },
+      },
+      {
+        id: 'diagonal-lines',
+        name: 'Diagonal Lines',
+        category: 'patterns',
+        description: 'Hachura diagonal contínua com repeating-linear-gradient.',
+        controls: ['size', 'spacing', 'angle', 'opacity', 'speed'],
+        minColors: 1,
+        maxColors: 2,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#8B5CF6', '#06B6D4'], baseColor: '#0A0E16', count: 2, size: 2, spacing: 18, opacity: 45, rotation: 0, angle: 45, intensity: 50, scale: 100, speed: 0 },
+      },
+      {
+        id: 'waves',
+        name: 'Waves',
+        category: 'patterns',
+        description: 'Ondas repetitivas em arcos radiais entrelaçados.',
+        controls: ['size', 'spacing', 'opacity', 'scale', 'speed'],
+        minColors: 2,
+        maxColors: 3,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#06B6D4', '#3B82F6'], baseColor: '#0A0E16', count: 2, size: 4, spacing: 36, opacity: 45, rotation: 0, angle: 0, intensity: 60, scale: 100, speed: 0 },
+      },
+
+      // GEOMETRIC (5)
+      {
+        id: 'triangles',
+        name: 'Triangles',
+        category: 'geometric',
+        description: 'Mosaico isométrico de triângulos com camadas cônicas.',
+        controls: ['spacing', 'opacity', 'rotation', 'scale'],
+        minColors: 2,
+        maxColors: 3,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#3B82F6', '#8B5CF6', '#0F172A'], baseColor: '#0A0E16', count: 3, size: 24, spacing: 48, opacity: 65, rotation: 0, angle: 60, intensity: 60, scale: 100, speed: 0 },
+      },
+      {
+        id: 'circles',
+        name: 'Circles',
+        category: 'geometric',
+        description: 'Anéis concêntricos e círculos sobrepostos em ritmo modular.',
+        controls: ['count', 'size', 'spacing', 'opacity', 'speed'],
+        minColors: 2,
+        maxColors: 4,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#06B6D4', '#3B82F6', '#8B5CF6'], baseColor: '#0A0E16', count: 4, size: 8, spacing: 56, opacity: 50, rotation: 0, angle: 0, intensity: 60, scale: 100, speed: 0 },
+      },
+      {
+        id: 'hexagons',
+        name: 'Hexagons',
+        category: 'geometric',
+        description: 'Colmeia hexagonal em CSS puro com gradientes angulares.',
+        controls: ['size', 'spacing', 'opacity', 'scale'],
+        minColors: 2,
+        maxColors: 3,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#3B82F6', '#1E293B'], baseColor: '#0A0E16', count: 2, size: 3, spacing: 44, opacity: 55, rotation: 0, angle: 30, intensity: 60, scale: 100, speed: 0 },
+      },
+      {
+        id: 'polygons',
+        name: 'Polygons',
+        category: 'geometric',
+        description: 'Facetas poligonais e losangos de inspiração arquitetônica.',
+        controls: ['spacing', 'angle', 'opacity', 'scale'],
+        minColors: 2,
+        maxColors: 4,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#8B5CF6', '#3B82F6', '#06B6D4'], baseColor: '#0A0E16', count: 3, size: 16, spacing: 52, opacity: 55, rotation: 45, angle: 45, intensity: 65, scale: 100, speed: 0 },
+      },
+      {
+        id: 'abstract-shapes',
+        name: 'Abstract Shapes',
+        category: 'geometric',
+        description: 'Composição geométrica assimétrica com arcos e blocos.',
+        controls: ['count', 'size', 'rotation', 'opacity', 'scale'],
+        minColors: 3,
+        maxColors: 5,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#3B82F6', '#8B5CF6', '#06B6D4', '#1E293B'], baseColor: '#0A0E16', count: 4, size: 42, spacing: 60, opacity: 75, rotation: 20, angle: 120, intensity: 70, scale: 100, speed: 0 },
+      },
+
+      // TEXTURES (4)
+      {
+        id: 'noise',
+        name: 'Noise',
+        category: 'textures',
+        description: 'Micro-textura digital de interferência em alta frequência.',
+        controls: ['intensity', 'scale', 'opacity'],
+        minColors: 2,
+        maxColors: 3,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#94A3B8', '#0F172A'], baseColor: '#0A0E16', count: 3, size: 2, spacing: 6, opacity: 40, rotation: 0, angle: 0, intensity: 65, scale: 100, speed: 0 },
+      },
+      {
+        id: 'grain',
+        name: 'Grain',
+        category: 'textures',
+        description: 'Granulação analógica sutil para dar tato a fundos escuros.',
+        controls: ['intensity', 'size', 'opacity'],
+        minColors: 2,
+        maxColors: 3,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#CBD5E1', '#3B82F6'], baseColor: '#0D111A', count: 3, size: 3, spacing: 8, opacity: 30, rotation: 0, angle: 0, intensity: 55, scale: 100, speed: 0 },
+      },
+      {
+        id: 'paper',
+        name: 'Paper',
+        category: 'textures',
+        description: 'Fibras cruzadas e trama suave simulando papel técnico.',
+        controls: ['spacing', 'intensity', 'opacity'],
+        minColors: 2,
+        maxColors: 3,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#E2E8F0', '#94A3B8'], baseColor: '#111622', count: 2, size: 1, spacing: 14, opacity: 22, rotation: 0, angle: 0, intensity: 45, scale: 100, speed: 0 },
+      },
+      {
+        id: 'halftone',
+        name: 'Halftone',
+        category: 'textures',
+        description: 'Retícula gráfica de meio-tom com graduação espacial.',
+        controls: ['size', 'spacing', 'rotation', 'opacity'],
+        minColors: 2,
+        maxColors: 3,
+        supportsSurfaceToggle: true,
+        defaults: { colors: ['#4CD7F6', '#8B5CF6'], baseColor: '#0A0E16', count: 2, size: 4, spacing: 14, opacity: 65, rotation: 15, angle: 15, intensity: 70, scale: 100, speed: 0 },
+      },
+
+      // CREATIVE (5)
+      {
+        id: 'aurora',
+        name: 'Aurora',
+        category: 'creative',
+        description: 'Faixas boreais difusas com brilho atmosférico e movimento.',
+        controls: ['count', 'intensity', 'angle', 'scale', 'opacity', 'speed'],
+        minColors: 3,
+        maxColors: 5,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#06B6D4', '#3B82F6', '#8B5CF6'], baseColor: '#070B14', count: 3, size: 70, spacing: 30, opacity: 85, rotation: 0, angle: 115, intensity: 80, scale: 140, speed: 6 },
+      },
+      {
+        id: 'blobs',
+        name: 'Blobs',
+        category: 'creative',
+        description: 'Esferas suaves e orgânicas flutuando em profundidade.',
+        controls: ['count', 'size', 'intensity', 'opacity', 'speed'],
+        minColors: 2,
+        maxColors: 5,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#3B82F6', '#8B5CF6', '#06B6D4'], baseColor: '#090D16', count: 4, size: 55, spacing: 30, opacity: 80, rotation: 0, angle: 0, intensity: 75, scale: 100, speed: 5 },
+      },
+      {
+        id: 'colorful-waves',
+        name: 'Colorful Waves',
+        category: 'creative',
+        description: 'Camadas cromáticas onduladas com transição luminosa.',
+        controls: ['count', 'angle', 'intensity', 'scale', 'speed'],
+        minColors: 3,
+        maxColors: 5,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#2563EB', '#7C3AED', '#06B6D4', '#0EA5E9'], baseColor: '#0A0E16', count: 4, size: 60, spacing: 25, opacity: 90, rotation: 0, angle: 160, intensity: 75, scale: 130, speed: 5 },
+      },
+      {
+        id: 'liquid-shapes',
+        name: 'Liquid Shapes',
+        category: 'creative',
+        description: 'Superfície fluida de alto contraste com fusão cromática.',
+        controls: ['count', 'size', 'intensity', 'scale', 'speed'],
+        minColors: 3,
+        maxColors: 5,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#06B6D4', '#8B5CF6', '#3B82F6'], baseColor: '#080C15', count: 4, size: 60, spacing: 20, opacity: 90, rotation: 25, angle: 45, intensity: 85, scale: 120, speed: 6 },
+      },
+      {
+        id: 'glow-effects',
+        name: 'Glow Effects',
+        category: 'creative',
+        description: 'Feixes de luz focalizados e halos neon sutis.',
+        controls: ['count', 'size', 'intensity', 'opacity', 'speed'],
+        minColors: 2,
+        maxColors: 4,
+        supportsSurfaceToggle: false,
+        defaults: { colors: ['#4CD7F6', '#4D8EFF', '#8B5CF6'], baseColor: '#070A12', count: 3, size: 55, spacing: 30, opacity: 85, rotation: 0, angle: 0, intensity: 85, scale: 100, speed: 4 },
+      },
+    ];
+
+    const TEMPLATE_TAGS: TemplateTag[] = ['SaaS Hero', 'Dashboard', 'Landing Page', 'DevDocs', 'Auth & Cards'];
+
+    const CURATED_EXAMPLES: CuratedExample[] = [
+      {
+        id: 'ex-aurora-cyber',
+        title: 'Aurora Cibernética',
+        subtitle: 'Gradiente boreal animado em ciano e violeta para heros de IA.',
+        tag: 'SaaS Hero',
+        surface: 'dark',
+        presetId: 'aurora',
+        config: { colors: ['#06B6D4', '#3B82F6', '#8B5CF6'], baseColor: '#070B14', count: 4, size: 70, spacing: 30, opacity: 90, rotation: 0, angle: 120, intensity: 85, scale: 150, speed: 6 },
+      },
+      {
+        id: 'ex-blueprint',
+        title: 'Blueprint Técnico',
+        subtitle: 'Grade fina de engenharia em azul cobalto para áreas de código.',
+        tag: 'DevDocs',
+        surface: 'dark',
+        presetId: 'grid',
+        config: { colors: ['#3B82F6', '#4CD7F6'], baseColor: '#081226', count: 2, size: 1, spacing: 28, opacity: 38, rotation: 0, angle: 0, intensity: 50, scale: 100, speed: 0 },
+      },
+      {
+        id: 'ex-mesh-prism',
+        title: 'Malha Prismática',
+        subtitle: 'Mesh gradient suave com 4 pontos de luz para páginas de lançamento.',
+        tag: 'Landing Page',
+        surface: 'dark',
+        presetId: 'mesh-gradient',
+        config: { colors: ['#4D8EFF', '#8B5CF6', '#06B6D4', '#1E1B4B'], baseColor: '#0A0E16', count: 4, size: 70, spacing: 25, opacity: 95, rotation: 0, angle: 45, intensity: 80, scale: 130, speed: 4 },
+      },
+      {
+        id: 'ex-halftone-pop',
+        title: 'Retícula Halftone',
+        subtitle: 'Pontos inclinados em ciano e índigo para banners promocionais.',
+        tag: 'Landing Page',
+        surface: 'dark',
+        presetId: 'halftone',
+        config: { colors: ['#4CD7F6', '#6366F1'], baseColor: '#0B101D', count: 2, size: 4, spacing: 14, opacity: 70, rotation: 22, angle: 22, intensity: 70, scale: 100, speed: 0 },
+      },
+      {
+        id: 'ex-hex-hive',
+        title: 'Colmeia Obsidian',
+        subtitle: 'Hexágonos geométricos sutis para painéis de telemetria.',
+        tag: 'Dashboard',
+        surface: 'dark',
+        presetId: 'hexagons',
+        config: { colors: ['#4D8EFF', '#181C24'], baseColor: '#0A0E16', count: 2, size: 3, spacing: 46, opacity: 50, rotation: 0, angle: 30, intensity: 60, scale: 100, speed: 0 },
+      },
+      {
+        id: 'ex-liquid-flow',
+        title: 'Fluxo Líquido',
+        subtitle: 'Formas fluidas animadas de alto contraste para telas de destaque.',
+        tag: 'SaaS Hero',
+        surface: 'dark',
+        presetId: 'liquid-shapes',
+        config: { colors: ['#06B6D4', '#7C3AED', '#2563EB'], baseColor: '#070A12', count: 4, size: 65, spacing: 20, opacity: 92, rotation: 30, angle: 45, intensity: 85, scale: 125, speed: 5 },
+      },
+      {
+        id: 'ex-dots-auth',
+        title: 'Canvas Pontilhado',
+        subtitle: 'Matriz de pontos discreta ideal para telas de login e onboarding.',
+        tag: 'Auth & Cards',
+        surface: 'dark',
+        presetId: 'dots',
+        config: { colors: ['#4D8EFF', '#8B5CF6'], baseColor: '#0A0E16', count: 2, size: 2, spacing: 22, opacity: 45, rotation: 0, angle: 0, intensity: 50, scale: 100, speed: 0 },
+      },
+      {
+        id: 'ex-paper-docs',
+        title: 'Papel Editorial Claro',
+        subtitle: 'Trama leve em superfície clara para documentação e guias.',
+        tag: 'DevDocs',
+        surface: 'light',
+        presetId: 'paper',
+        config: { colors: ['#64748B', '#94A3B8'], baseColor: '#F1F5F9', count: 2, size: 1, spacing: 18, opacity: 24, rotation: 0, angle: 0, intensity: 55, scale: 100, speed: 0 },
+      },
+      {
+        id: 'ex-glow-spotlight',
+        title: 'Spotlight SaaS',
+        subtitle: 'Feixe de luz superior para destacar cards de pricing e CTAs.',
+        tag: 'SaaS Hero',
+        surface: 'dark',
+        presetId: 'glow-effects',
+        config: { colors: ['#4CD7F6', '#4D8EFF', '#7C3AED'], baseColor: '#070A12', count: 3, size: 62, spacing: 30, opacity: 88, rotation: 0, angle: 0, intensity: 90, scale: 100, speed: 3 },
+      },
+      {
+        id: 'ex-grain-card',
+        title: 'Grão Analógico',
+        subtitle: 'Textura sutil com ruído orgânico para cards de perfil e modais.',
+        tag: 'Auth & Cards',
+        surface: 'dark',
+        presetId: 'grain',
+        config: { colors: ['#CBD5E1', '#4D8EFF'], baseColor: '#0D111A', count: 2, size: 2, spacing: 8, opacity: 32, rotation: 0, angle: 0, intensity: 60, scale: 100, speed: 0 },
+      },
+      {
+        id: 'ex-waves-analytics',
+        title: 'Ondas de Telemetria',
+        subtitle: 'Padrão rítmico em camadas para headers de dashboards.',
+        tag: 'Dashboard',
+        surface: 'dark',
+        presetId: 'waves',
+        config: { colors: ['#06B6D4', '#3B82F6'], baseColor: '#090E18', count: 2, size: 3, spacing: 38, opacity: 45, rotation: 0, angle: 0, intensity: 60, scale: 100, speed: 2 },
+      },
+      {
+        id: 'ex-conic-studio',
+        title: 'Prisma Cônico',
+        subtitle: 'Varredura angular suave para vitrines de produto e portfólios.',
+        tag: 'Landing Page',
+        surface: 'dark',
+        presetId: 'conic-gradient',
+        config: { colors: ['#2563EB', '#7C3AED', '#06B6D4', '#0F172A'], baseColor: '#0A0E16', count: 4, size: 50, spacing: 25, opacity: 90, rotation: 25, angle: 120, intensity: 80, scale: 120, speed: 4 },
+      },
+    ];
+
+    // =========================================================================
+    // PURE CSS BACKGROUND GENERATOR ENGINE
+    // =========================================================================
+    function generateBackgroundCSS(
+      preset: PresetDefinition,
+      cfg: BackgroundConfig,
+      surfaceMode: 'dark' | 'light' = 'dark'
+    ): GeneratedCSS {
+      const cols = cfg.colors.length > 0 ? cfg.colors : ['#3B82F6', '#8B5CF6'];
+      const c0 = cols[0];
+      const c1 = cols[1] || cols[0];
+      const c2 = cols[2] || cols[0];
+      const c3 = cols[3] || cols[1] || cols[0];
+      const op = cfg.opacity / 100;
+      const baseBg = preset.supportsSurfaceToggle
+        ? (surfaceMode === 'light' ? '#F1F5F9' : '#0A0E16')
+        : cfg.baseColor;
+
+      const rules: Record<string, string> = {};
+      let keyframes: string | undefined;
+
+      switch (preset.id) {
+        case 'linear-gradient': {
+          const stops = cols.map((c, idx) => {
+            const pct = cols.length === 1 ? 0 : Math.round((idx / (cols.length - 1)) * 100);
+            return `${rgba(c, op)} ${pct}%`;
+          }).join(', ');
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `linear-gradient(${cfg.angle}deg, ${stops})`;
+          if (cfg.scale !== 100 || cfg.speed > 0) {
+            const sz = Math.max(100, cfg.scale * 2);
+            rules['background-size'] = `${sz}% ${sz}%`;
+          }
+          if (cfg.speed > 0) {
+            const dur = Math.max(2, 16 - cfg.speed).toFixed(1);
+            rules['animation'] = `bg-shift ${dur}s ease infinite`;
+            keyframes = `@keyframes bg-shift {\n  0%, 100% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n}`;
+          }
+          break;
+        }
+
+        case 'radial-gradient': {
+          const stops = cols.map((c, idx) => {
+            const pct = cols.length === 1 ? 0 : Math.round((idx / (cols.length - 1)) * 100);
+            return `${rgba(c, op)} ${pct}%`;
+          }).join(', ');
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `radial-gradient(circle at 50% 45%, ${stops})`;
+          if (cfg.scale !== 100) {
+            rules['background-size'] = `${cfg.scale}% ${cfg.scale}%`;
+            rules['background-position'] = 'center';
+          }
+          if (cfg.speed > 0) {
+            const dur = Math.max(2, 14 - cfg.speed).toFixed(1);
+            rules['background-size'] = '150% 150%';
+            rules['animation'] = `bg-pulse ${dur}s ease-in-out infinite`;
+            keyframes = `@keyframes bg-pulse {\n  0%, 100% { background-position: 30% 30%; }\n  50% { background-position: 70% 70%; }\n}`;
+          }
+          break;
+        }
+
+        case 'conic-gradient': {
+          const stops = cols.map((c, idx) => {
+            const pct = cols.length === 1 ? 0 : Math.round((idx / (cols.length - 1)) * 100);
+            return `${rgba(c, op)} ${pct}%`;
+          }).join(', ');
+          const startAngle = (cfg.angle + cfg.rotation) % 360;
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `conic-gradient(from ${startAngle}deg at 50% 50%, ${stops})`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(2, 15 - cfg.speed).toFixed(1);
+            rules['background-size'] = '140% 140%';
+            rules['background-position'] = 'center';
+            rules['animation'] = `bg-shift ${dur}s ease infinite`;
+            keyframes = `@keyframes bg-shift {\n  0%, 100% { background-position: 20% 20%; }\n  50% { background-position: 80% 80%; }\n}`;
+          }
+          break;
+        }
+
+        case 'mesh-gradient': {
+          const positions = [
+            '15% 20%', '85% 25%', '75% 80%', '20% 85%', '50% 50%', '45% 15%'
+          ];
+          const count = Math.min(cfg.count, Math.max(cols.length, 3));
+          const spread = Math.round(40 + (cfg.intensity / 100) * 35);
+          const layers: string[] = [];
+          for (let i = 0; i < count; i++) {
+            const c = cols[i % cols.length];
+            const pos = positions[i % positions.length];
+            layers.push(`radial-gradient(at ${pos}, ${rgba(c, op)} 0px, transparent ${spread}%)`);
+          }
+          rules['background-color'] = baseBg;
+          rules['background-image'] = layers.join(',\n    ');
+          if (cfg.scale !== 100 || cfg.speed > 0) {
+            const sz = Math.max(100, cfg.scale);
+            rules['background-size'] = `${sz}% ${sz}%`;
+          }
+          if (cfg.speed > 0) {
+            const dur = Math.max(3, 18 - cfg.speed).toFixed(1);
+            rules['animation'] = `mesh-float ${dur}s ease-in-out infinite`;
+            keyframes = `@keyframes mesh-float {\n  0%, 100% { background-position: 0% 0%; }\n  50% { background-position: 100% 100%; }\n}`;
+          }
+          break;
+        }
+
+        case 'grid': {
+          const line = Math.max(1, Math.min(6, cfg.size));
+          const step = Math.max(8, cfg.spacing);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `linear-gradient(${cfg.rotation}deg, ${rgba(c0, op)} ${line}px, transparent ${line}px),\n    ` +
+            `linear-gradient(${cfg.rotation + 90}deg, ${rgba(c1, op)} ${line}px, transparent ${line}px)`;
+          rules['background-size'] = `${step}px ${step}px`;
+          break;
+        }
+
+        case 'dots': {
+          const r = Math.max(1, cfg.size);
+          const step = Math.max(8, Math.round(cfg.spacing * (cfg.scale / 100)));
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `radial-gradient(${rgba(c0, op)} ${r}px, transparent ${r}px)`;
+          rules['background-size'] = `${step}px ${step}px`;
+          break;
+        }
+
+        case 'stripes': {
+          const w = Math.max(2, cfg.size);
+          const gap = Math.max(4, cfg.spacing);
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `repeating-linear-gradient(${cfg.angle}deg, ${rgba(c0, op)} 0px, ${rgba(c0, op)} ${w}px, ${rgba(c1, op * 0.5)} ${w}px, ${rgba(c1, op * 0.5)} ${w + gap}px)`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(1, 12 - cfg.speed).toFixed(1);
+            rules['background-size'] = `${(w + gap) * 2}px ${(w + gap) * 2}px`;
+            rules['animation'] = `stripe-move ${dur}s linear infinite`;
+            keyframes = `@keyframes stripe-move {\n  0% { background-position: 0 0; }\n  100% { background-position: ${(w + gap) * 2}px ${(w + gap) * 2}px; }\n}`;
+          }
+          break;
+        }
+
+        case 'checkerboard': {
+          const sz = Math.max(12, Math.round(cfg.spacing * (cfg.scale / 100)));
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `repeating-conic-gradient(${rgba(c0, op)} 0% 25%, ${rgba(c1, op)} 0% 50%)`;
+          rules['background-size'] = `${sz}px ${sz}px`;
+          if (cfg.rotation !== 0) {
+            rules['background-position'] = `${cfg.rotation}px ${cfg.rotation}px`;
+          }
+          break;
+        }
+
+        case 'diagonal-lines': {
+          const w = Math.max(1, cfg.size);
+          const step = Math.max(6, cfg.spacing);
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `repeating-linear-gradient(${cfg.angle}deg, ${rgba(c0, op)}, ${rgba(c0, op)} ${w}px, transparent ${w}px, transparent ${step}px)`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(1, 12 - cfg.speed).toFixed(1);
+            rules['background-size'] = `${step * 2}px ${step * 2}px`;
+            rules['animation'] = `diag-slide ${dur}s linear infinite`;
+            keyframes = `@keyframes diag-slide {\n  0% { background-position: 0 0; }\n  100% { background-position: ${step * 2}px 0; }\n}`;
+          }
+          break;
+        }
+
+        case 'waves': {
+          const sz = Math.max(16, Math.round(cfg.spacing * (cfg.scale / 100)));
+          const thick = Math.max(2, cfg.size * 2);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(circle at 100% 50%, transparent ${sz * 0.45}px, ${rgba(c0, op)} ${sz * 0.45}px, ${rgba(c0, op)} ${sz * 0.45 + thick}px, transparent ${sz * 0.45 + thick}px),\n    ` +
+            `radial-gradient(circle at 0% 50%, transparent ${sz * 0.45}px, ${rgba(c1, op)} ${sz * 0.45}px, ${rgba(c1, op)} ${sz * 0.45 + thick}px, transparent ${sz * 0.45 + thick}px)`;
+          rules['background-size'] = `${sz}px ${sz}px`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(2, 14 - cfg.speed).toFixed(1);
+            rules['animation'] = `wave-drift ${dur}s linear infinite`;
+            keyframes = `@keyframes wave-drift {\n  0% { background-position: 0 0; }\n  100% { background-position: ${sz * 2}px 0; }\n}`;
+          }
+          break;
+        }
+
+        case 'triangles': {
+          const sz = Math.max(18, Math.round(cfg.spacing * (cfg.scale / 100)));
+          const half = Math.round(sz / 2);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `linear-gradient(135deg, ${rgba(c0, op)} 25%, transparent 25%),\n    ` +
+            `linear-gradient(225deg, ${rgba(c1, op)} 25%, transparent 25%),\n    ` +
+            `linear-gradient(45deg, ${rgba(c2, op * 0.8)} 25%, transparent 25%),\n    ` +
+            `linear-gradient(315deg, ${rgba(c0, op * 0.5)} 25%, transparent 25%)`;
+          rules['background-position'] = `${half}px 0, ${half}px 0, 0 0, 0 0`;
+          rules['background-size'] = `${sz}px ${sz}px`;
+          break;
+        }
+
+        case 'circles': {
+          const sz = Math.max(20, cfg.spacing);
+          const ring = Math.max(2, cfg.size);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(circle, ${rgba(c0, op)} ${ring}px, transparent ${ring + 1}px),\n    ` +
+            `radial-gradient(circle, transparent ${Math.round(sz * 0.35)}px, ${rgba(c1, op * 0.7)} ${Math.round(sz * 0.35) + 1}px, ${rgba(c1, op * 0.7)} ${Math.round(sz * 0.35) + ring}px, transparent ${Math.round(sz * 0.35) + ring + 1}px)`;
+          rules['background-size'] = `${sz}px ${sz}px`;
+          rules['background-position'] = `0 0, ${Math.round(sz / 2)}px ${Math.round(sz / 2)}px`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(2, 14 - cfg.speed).toFixed(1);
+            rules['animation'] = `circle-drift ${dur}s linear infinite`;
+            keyframes = `@keyframes circle-drift {\n  0% { background-position: 0 0, ${Math.round(sz / 2)}px ${Math.round(sz / 2)}px; }\n  100% { background-position: ${sz}px ${sz}px, ${Math.round(sz * 1.5)}px ${Math.round(sz * 1.5)}px; }\n}`;
+          }
+          break;
+        }
+
+        case 'hexagons': {
+          const w = Math.max(20, Math.round(cfg.spacing * (cfg.scale / 100)));
+          const h = Math.round(w * 1.732);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `linear-gradient(30deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(150deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(30deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(150deg, ${rgba(c0, op)} 12%, transparent 12.5%, transparent 87%, ${rgba(c0, op)} 87.5%, ${rgba(c0, op)}),\n    ` +
+            `linear-gradient(60deg, ${rgba(c1, op * 0.7)} 25%, transparent 25.5%, transparent 75%, ${rgba(c1, op * 0.7)} 75%, ${rgba(c1, op * 0.7)})`;
+          rules['background-size'] = `${w}px ${h}px`;
+          rules['background-position'] = `0 0, 0 0, ${Math.round(w / 2)}px ${Math.round(h / 2)}px, ${Math.round(w / 2)}px ${Math.round(h / 2)}px, 0 0`;
+          break;
+        }
+
+        case 'polygons': {
+          const sz = Math.max(20, Math.round(cfg.spacing * (cfg.scale / 100)));
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `conic-gradient(from ${cfg.angle}deg at 50% 50%, ${rgba(c0, op)} 0deg 90deg, ${rgba(c1, op)} 90deg 180deg, ${rgba(c2, op)} 180deg 270deg, transparent 270deg)`;
+          rules['background-size'] = `${sz}px ${sz}px`;
+          break;
+        }
+
+        case 'abstract-shapes': {
+          const sz = Math.max(32, Math.round(cfg.spacing * 2 * (cfg.scale / 100)));
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(circle at 20% 25%, ${rgba(c0, op)} 0%, ${rgba(c0, op)} ${Math.min(35, cfg.size * 0.5)}%, transparent ${Math.min(36, cfg.size * 0.5 + 1)}%)\n    ,` +
+            `conic-gradient(from ${cfg.rotation}deg at 75% 70%, ${rgba(c1, op)} 0deg 120deg, transparent 120deg 360deg),\n    ` +
+            `linear-gradient(${cfg.angle}deg, ${rgba(c2, op * 0.45)} 25%, transparent 25%)`;
+          rules['background-size'] = `${sz}px ${sz}px`;
+          break;
+        }
+
+        case 'noise': {
+          const step = Math.max(2, Math.round(4 * (cfg.scale / 100)));
+          const alpha = op * (cfg.intensity / 100);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `repeating-radial-gradient(circle at 0 0, transparent 0, ${rgba(c0, alpha)} ${step}px),\n    ` +
+            `repeating-linear-gradient(${rgba(c1, alpha * 0.6)}, ${rgba(c0, alpha * 0.3)})`;
+          rules['background-size'] = `${step * 3}px ${step * 3}px`;
+          break;
+        }
+
+        case 'grain': {
+          const step = Math.max(2, cfg.size);
+          const alpha = op * (cfg.intensity / 100);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(${rgba(c0, alpha)} 1px, transparent 0),\n    ` +
+            `radial-gradient(${rgba(c1, alpha * 0.7)} 1px, transparent 0)`;
+          rules['background-size'] = `${step * 3}px ${step * 3}px`;
+          rules['background-position'] = `0 0, ${Math.round(step * 1.5)}px ${Math.round(step * 1.5)}px`;
+          break;
+        }
+
+        case 'paper': {
+          const step = Math.max(6, cfg.spacing);
+          const alpha = op * (cfg.intensity / 100);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `repeating-linear-gradient(0deg, ${rgba(c0, alpha)} 0px, ${rgba(c0, alpha)} 1px, transparent 1px, transparent ${step}px),\n    ` +
+            `repeating-linear-gradient(90deg, ${rgba(c1, alpha)} 0px, ${rgba(c1, alpha)} 1px, transparent 1px, transparent ${step}px),\n    ` +
+            `radial-gradient(ellipse at 50% 50%, ${rgba(c0, alpha * 0.4)} 0%, transparent 80%)`;
+          break;
+        }
+
+        case 'halftone': {
+          const r = Math.max(1, cfg.size);
+          const step = Math.max(8, cfg.spacing);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(${rgba(c0, op)} ${r}px, transparent ${r + 1}px),\n    ` +
+            `radial-gradient(${rgba(c1, op * 0.75)} ${Math.max(1, r - 1)}px, transparent ${r}px)`;
+          rules['background-size'] = `${step}px ${step}px`;
+          rules['background-position'] = `0 0, ${Math.round(step / 2)}px ${Math.round(step / 2)}px`;
+          break;
+        }
+
+        case 'aurora': {
+          const spread = Math.round(45 + (cfg.intensity / 100) * 30);
+          const sz = Math.max(100, cfg.scale);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(ellipse 80% 50% at 20% 25%, ${rgba(c0, op * 0.85)} 0%, transparent ${spread}%),\n    ` +
+            `radial-gradient(ellipse 70% 60% at 80% 30%, ${rgba(c1, op * 0.8)} 0%, transparent ${spread}%),\n    ` +
+            `radial-gradient(ellipse 90% 55% at 50% 80%, ${rgba(c2, op * 0.75)} 0%, transparent ${spread}%)`;
+          rules['background-size'] = `${sz}% ${sz}%`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(3, 18 - cfg.speed).toFixed(1);
+            rules['animation'] = `aurora-flow ${dur}s ease-in-out infinite alternate`;
+            keyframes = `@keyframes aurora-flow {\n  0% { background-position: 0% 20%; }\n  100% { background-position: 100% 80%; }\n}`;
+          }
+          break;
+        }
+
+        case 'blobs': {
+          const count = Math.min(cfg.count, 5);
+          const blobSize = Math.round(25 + (cfg.size / 100) * 35);
+          const coords = ['22% 28%', '78% 24%', '68% 76%', '25% 78%', '50% 50%'];
+          const layers: string[] = [];
+          for (let i = 0; i < count; i++) {
+            const c = cols[i % cols.length];
+            layers.push(`radial-gradient(circle at ${coords[i]}, ${rgba(c, op)} 0%, transparent ${blobSize}%)`);
+          }
+          rules['background-color'] = baseBg;
+          rules['background-image'] = layers.join(',\n    ');
+          if (cfg.speed > 0) {
+            const dur = Math.max(3, 16 - cfg.speed).toFixed(1);
+            rules['background-size'] = '135% 135%';
+            rules['animation'] = `blob-drift ${dur}s ease-in-out infinite alternate`;
+            keyframes = `@keyframes blob-drift {\n  0% { background-position: 0% 0%; }\n  100% { background-position: 100% 100%; }\n}`;
+          }
+          break;
+        }
+
+        case 'colorful-waves': {
+          const sz = Math.max(100, cfg.scale);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `linear-gradient(${cfg.angle}deg, ${rgba(c0, op * 0.85)} 0%, transparent 55%),\n    ` +
+            `radial-gradient(ellipse 110% 60% at 50% 100%, ${rgba(c1, op)} 0%, transparent 65%),\n    ` +
+            `radial-gradient(ellipse 90% 50% at 80% 10%, ${rgba(c2, op * 0.85)} 0%, transparent 60%)`;
+          rules['background-size'] = `${sz}% ${sz}%`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(3, 16 - cfg.speed).toFixed(1);
+            rules['animation'] = `wave-shift ${dur}s ease-in-out infinite alternate`;
+            keyframes = `@keyframes wave-shift {\n  0% { background-position: 0% 50%; }\n  100% { background-position: 100% 50%; }\n}`;
+          }
+          break;
+        }
+
+        case 'liquid-shapes': {
+          const sz = Math.max(100, cfg.scale);
+          const hard = Math.round(28 + (cfg.intensity / 100) * 18);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(circle at 30% 35%, ${rgba(c0, op)} 0%, ${rgba(c0, op * 0.5)} ${hard - 10}%, transparent ${hard + 14}%),\n    ` +
+            `radial-gradient(circle at 72% 65%, ${rgba(c1, op)} 0%, ${rgba(c1, op * 0.5)} ${hard - 8}%, transparent ${hard + 16}%),\n    ` +
+            `conic-gradient(from ${cfg.rotation}deg at 50% 50%, ${rgba(c2, op * 0.4)} 0deg, transparent 180deg, ${rgba(c0, op * 0.35)} 360deg)`;
+          rules['background-size'] = `${sz}% ${sz}%`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(3, 15 - cfg.speed).toFixed(1);
+            rules['animation'] = `liquid-morph ${dur}s ease-in-out infinite alternate`;
+            keyframes = `@keyframes liquid-morph {\n  0% { background-position: 10% 10%; }\n  100% { background-position: 90% 90%; }\n}`;
+          }
+          break;
+        }
+
+        case 'glow-effects': {
+          const r = Math.round(30 + (cfg.size / 100) * 35);
+          rules['background-color'] = baseBg;
+          rules['background-image'] =
+            `radial-gradient(circle at 50% 0%, ${rgba(c0, op * 0.9)} 0%, transparent ${r}%),\n    ` +
+            `radial-gradient(circle at 15% 85%, ${rgba(c1, op * 0.7)} 0%, transparent ${r}%),\n    ` +
+            `radial-gradient(circle at 85% 75%, ${rgba(c2, op * 0.65)} 0%, transparent ${r}%)`;
+          if (cfg.speed > 0) {
+            const dur = Math.max(2, 14 - cfg.speed).toFixed(1);
+            rules['background-size'] = '125% 125%';
+            rules['animation'] = `glow-breathe ${dur}s ease-in-out infinite alternate`;
+            keyframes = `@keyframes glow-breathe {\n  0% { background-position: 20% 0%; }\n  100% { background-position: 80% 100%; }\n}`;
+          }
+          break;
+        }
+
+        default: {
+          rules['background-color'] = baseBg;
+          rules['background-image'] = `linear-gradient(135deg, ${c0}, ${c1})`;
+        }
+      }
+
+      const normalizedRules: Record<string, string> = {};
+      const bgImage = rules['background-image'];
+      const bgColor = rules['background-color'];
+      if (bgImage && bgColor) {
+        normalizedRules['background'] = `${bgImage} ${bgColor}`;
+      } else if (bgImage) {
+        normalizedRules['background'] = bgImage;
+      } else if (bgColor) {
+        normalizedRules['background'] = bgColor;
+      }
+      Object.entries(rules).forEach(([k, v]) => {
+        if (k !== 'background-color' && k !== 'background-image') {
+          normalizedRules[k] = v;
+        }
+      });
+
+      const cssBody = Object.entries(normalizedRules)
+        .map(([k, v]) => `  ${k}: ${v};`)
+        .join('\n');
+
+      const cssText = `.custom-background {\n${cssBody}\n}${keyframes ? `\n\n${keyframes}` : ''}`;
+      const htmlText = `<div class="custom-background"></div>\n\n<style>\n${cssText}\n</style>`;
+
+      return { cssRules: normalizedRules, keyframes, cssText, htmlText };
+    }
+
+    // Convert generated rules to React inline style object
+    function toReactStyle(gen: GeneratedCSS): React.CSSProperties {
+      const style: Record<string, string> = {};
+      Object.entries(gen.cssRules).forEach(([k, v]) => {
+        const camel = k.replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+        style[camel] = v;
+      });
+      return style as React.CSSProperties;
+    }
+
+    // =========================================================================
+    // MULTI-FORMAT EXPORTERS
+    // =========================================================================
+    const EXPORTERS: { id: ExportFormat; label: string; ext: string; mime: string; desc: string }[] = [
+      { id: 'css',      label: 'CSS Puro',      ext: 'css',  mime: 'text/css',        desc: 'Folha de estilo padrão pronta para qualquer projeto.' },
+      { id: 'css-vars', label: 'CSS Variables', ext: 'css',  mime: 'text/css',        desc: 'Custom properties em :root para fácil tematização.' },
+      { id: 'scss',     label: 'SCSS Mixin',    ext: 'scss', mime: 'text/x-scss',     desc: 'Mixin reutilizável para projetos Sass/SCSS.' },
+      { id: 'tailwind', label: 'Tailwind CSS',  ext: 'js',   mime: 'text/javascript', desc: 'Extensão para tailwind.config.js e classes utilitárias.' },
+      { id: 'react',    label: 'React / JSX',   ext: 'tsx',  mime: 'text/plain',      desc: 'Objeto React.CSSProperties tipado em TypeScript.' },
+      { id: 'html',     label: 'HTML + CSS',    ext: 'html', mime: 'text/html',       desc: 'Snippet completo com elemento e bloco <style>.' },
+    ];
+
+    function buildExportCode(
+      format: ExportFormat,
+      preset: PresetDefinition,
+      cfg: BackgroundConfig,
+      gen: GeneratedCSS,
+      options: { className: string; minify: boolean; comments: boolean }
+    ): string {
+      const cls = (options.className || 'custom-background').replace(/[^a-zA-Z0-9_-]/g, '');
+      const header = options.comments ? `/* ${preset.name} — CSS Background Studio */\n` : '';
+      const cssBody = Object.entries(gen.cssRules).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+      const kf = gen.keyframes ? `\n\n${gen.keyframes}` : '';
+
+      let out = '';
+      switch (format) {
+        case 'css': {
+          out = `${header}.${cls} {\n${cssBody}\n}${kf}`;
+          break;
+        }
+        case 'css-vars': {
+          const vars = cfg.colors.map((c, i) => `  --bg-color-${i + 1}: ${c};`).join('\n');
+          const baseVar = `  --bg-base: ${cfg.baseColor};`;
+          out = `${header}:root {\n${baseVar}\n${vars}\n}\n\n.${cls} {\n${cssBody}\n}${kf}`;
+          break;
+        }
+        case 'scss': {
+          const scssVars = cfg.colors.map((c, i) => `$bg-color-${i + 1}: ${c};`).join('\n');
+          out = `${header.replace('/*', '//').replace('*/', '')}${scssVars}\n\n@mixin ${cls} {\n${cssBody}\n}\n\n.${cls} {\n  @include ${cls};\n}${kf}`;
+          break;
+        }
+        case 'tailwind': {
+          const bgImg = (gen.cssRules['background-image'] || gen.cssRules['background'] || '').replace(/\n\s*/g, ' ');
+          const bgSize = gen.cssRules['background-size'] || 'auto';
+          out = `${header}// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      backgroundImage: {\n        '${cls}': "${bgImg}",\n      },\n      backgroundSize: {\n        '${cls}': '${bgSize}',\n      },\n    },\n  },\n};\n\n// Uso: <div className="bg-${cls}" />`;
+          break;
+        }
+        case 'react': {
+          const entries = Object.entries(gen.cssRules).map(([k, v]) => {
+            const camel = k.replace(/-([a-z])/g, (_, ch) => ch.toUpperCase());
+            return `  ${camel}: '${v.replace(/\n\s*/g, ' ')}',`;
+          }).join('\n');
+          out = `${header}import type { CSSProperties } from 'react';\n\nexport const backgroundStyle: CSSProperties = {\n${entries}\n};\n\nexport function BackgroundBox() {\n  return <div style={backgroundStyle} className="w-full h-full" />;\n}`;
+          break;
+        }
+        case 'html': {
+          out = `<!-- ${preset.name} — CSS Background Studio -->\n<div class="${cls}"></div>\n\n<style>\n.${cls} {\n${cssBody}\n}${kf}\n</style>`;
+          if (!options.comments) {
+            out = `<div class="${cls}"></div>\n\n<style>\n.${cls} {\n${cssBody}\n}${kf}\n</style>`;
+          }
+          break;
+        }
+      }
+
+      if (options.minify) {
+        return out
+          .replace(/\/\*[\s\S]*?\*\//g, '')
+          .replace(/<!--[\s\S]*?-->/g, '')
+          .replace(/\s*\n\s*/g, ' ')
+          .replace(/\s*{\s*/g, '{')
+          .replace(/\s*}\s*/g, '}')
+          .replace(/:\s+/g, ':')
+          .replace(/;\s+/g, ';')
+          .trim();
+      }
+      return out;
+    }
+
+    // =========================================================================
+    // BESPOKE GEOMETRIC ICON SYSTEM (1.5px stroke)
+    // =========================================================================
+    function StudioIcon({
+      name,
+      className = 'w-4 h-4',
+      filled = false,
+    }: {
+      name: string;
+      className?: string;
+      filled?: boolean;
+    }) {
+      const common = {
+        viewBox: '0 0 16 16',
+        fill: 'none',
+        stroke: 'currentColor',
+        strokeWidth: 1.4,
+        strokeLinecap: 'round' as const,
+        strokeLinejoin: 'round' as const,
+        className: `shrink-0 ${className}`,
+        'aria-hidden': true as const,
+      };
+      switch (name) {
+        case 'logo':
+          return (
+            <svg {...common} viewBox="0 0 20 20">
+              <rect x="2.5" y="2.5" width="15" height="15" rx="3.5" />
+              <path d="M2.5 11.5L7.5 6.5L12 11L14.5 8.5L17.5 11.5" />
+              <circle cx="13.2" cy="6.3" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
+          );
+        case 'palette':
+          return (
+            <svg {...common}>
+              <circle cx="8" cy="8" r="5.75" />
+              <circle cx="6.2" cy="6.3" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="9.8" cy="6.3" r="0.9" fill="currentColor" stroke="none" />
+              <circle cx="5.8" cy="9.4" r="0.9" fill="currentColor" stroke="none" />
+              <path d="M9.6 10.4a1.5 1.5 0 0 1 2.2-1.2" />
+            </svg>
+          );
+        case 'sliders':
+          return (
+            <svg {...common}>
+              <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />
+              <circle cx="5.5" cy="4.5" r="1.3" fill="#181C24" />
+              <circle cx="10.5" cy="8" r="1.3" fill="#181C24" />
+              <circle cx="6.5" cy="11.5" r="1.3" fill="#181C24" />
+            </svg>
+          );
+        case 'shuffle':
+          return (
+            <svg {...common}>
+              <path d="M11 3h2.5v2.5M11 13h2.5v-2.5" />
+              <path d="M2.5 11.5h2.2c1 0 1.8-.5 2.4-1.3l2.8-4.4c.6-.8 1.4-1.3 2.4-1.3h1.2" />
+              <path d="M2.5 4.5h2.2c.8 0 1.5.3 2 .9M9.3 10.6c.5.6 1.2.9 2 .9h2.2" />
+            </svg>
+          );
+        case 'wand':
+          return (
+            <svg {...common}>
+              <path d="M3 13L11.5 4.5l1.5 1.5L4.5 14.5 3 13z" />
+              <path d="M10 2.5v1.5M13.5 6h1.5M12.5 2.5l-.8.8M6.5 3.5l.8.8" />
+            </svg>
+          );
+        case 'reset':
+          return (
+            <svg {...common}>
+              <path d="M3.2 7.5A4.8 4.8 0 1 1 4.6 11.4" />
+              <path d="M2.5 4.5v3h3" />
+            </svg>
+          );
+        case 'bookmark':
+          return (
+            <svg {...common} fill={filled ? 'currentColor' : 'none'}>
+              <path d="M4.2 2.8h7.6a.7.7 0 0 1 .7.7v10.2L8 10.8l-4.5 2.9V3.5a.7.7 0 0 1 .7-.7z" />
+            </svg>
+          );
+        case 'export':
+          return (
+            <svg {...common}>
+              <path d="M8 2.5v7.5M5.2 5.2L8 2.5l2.8 2.7" />
+              <path d="M3 9.5v3.2a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9.5" />
+            </svg>
+          );
+        case 'search':
+          return (
+            <svg {...common}>
+              <circle cx="7.2" cy="7.2" r="4.3" />
+              <path d="M10.4 10.4L13.5 13.5" />
+            </svg>
+          );
+        case 'trash':
+          return (
+            <svg {...common}>
+              <path d="M3 4.5h10M6.2 4.5V3h3.6v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5" />
+            </svg>
+          );
+        case 'fullscreen':
+          return (
+            <svg {...common}>
+              <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" />
+            </svg>
+          );
+        case 'exitFullscreen':
+          return (
+            <svg {...common}>
+              <path d="M6 2.5V6H2.5M10 6h3.5M10 2.5V6M10 13.5V10h3.5M2.5 10H6v3.5" />
+            </svg>
+          );
+        case 'sun':
+          return (
+            <svg {...common}>
+              <circle cx="8" cy="8" r="2.7" />
+              <path d="M8 2v1.3M8 12.7V14M2 8h1.3M12.7 8H14M3.8 3.8l.9.9M11.3 11.3l.9.9M12.2 3.8l-.9.9M4.7 11.3l-.9.9" />
+            </svg>
+          );
+        case 'moon':
+          return (
+            <svg {...common}>
+              <path d="M12.6 9.8A4.8 4.8 0 0 1 6.2 3.4a5.2 5.2 0 1 0 6.4 6.4z" />
+            </svg>
+          );
+        case 'chevronDown':
+          return (
+            <svg {...common}>
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          );
+        case 'chevronRight':
+          return (
+            <svg {...common}>
+              <path d="M6 4l4 4-4 4" />
+            </svg>
+          );
+        case 'code':
+          return (
+            <svg {...common}>
+              <path d="M5.5 4.5L2.5 8l3 3.5M10.5 4.5l3 3.5-3 3.5M8.8 3.5l-1.6 9" />
+            </svg>
+          );
+        case 'download':
+          return (
+            <svg {...common}>
+              <path d="M8 2.5v7.5M5.2 7.3L8 10l2.8-2.7" />
+              <path d="M3 12.8h10" />
+            </svg>
+          );
+        case 'copy':
+          return (
+            <svg {...common}>
+              <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.2" />
+              <path d="M10.5 5.5V3.8a1 1 0 0 0-1-1H3.8a1 1 0 0 0-1 1v5.7a1 1 0 0 0 1 1h1.7" />
+            </svg>
+          );
+        case 'check':
+          return (
+            <svg {...common}>
+              <path d="M3.2 8.4l3.1 3.1 6.5-6.8" />
+            </svg>
+          );
+        case 'plus':
+          return (
+            <svg {...common}>
+              <path d="M8 3v10M3 8h10" />
+            </svg>
+          );
+        case 'arrowUp':
+          return (
+            <svg {...common}>
+              <path d="M8 12.5V3.5M4.8 6.7L8 3.5l3.2 3.2" />
+            </svg>
+          );
+        case 'arrowDown':
+          return (
+            <svg {...common}>
+              <path d="M8 3.5v9M4.8 9.3L8 12.5l3.2-3.2" />
+            </svg>
+          );
+        case 'close':
+          return (
+            <svg {...common}>
+              <path d="M4 4l8 8M12 4l-8 8" />
+            </svg>
+          );
+        case 'gallery':
+          return (
+            <svg {...common}>
+              <rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1" />
+              <rect x="9" y="2.5" width="4.5" height="4.5" rx="1" />
+              <rect x="2.5" y="9" width="4.5" height="4.5" rx="1" />
+              <rect x="9" y="9" width="4.5" height="4.5" rx="1" />
+            </svg>
+          );
+        case 'compress':
+          return (
+            <svg {...common}>
+              <path d="M4 5.5h8M5.5 8h5M4 10.5h8" />
+            </svg>
+          );
+        case 'comment':
+          return (
+            <svg {...common}>
+              <path d="M3 3.5h10a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H6.5L3.5 13.8V11.5H3a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z" />
+            </svg>
+          );
+        case 'gradients':
+          return (
+            <svg {...common}>
+              <rect x="2.5" y="2.5" width="11" height="11" rx="2" />
+              <path d="M2.5 9.5L9.5 2.5M6.5 13.5l7-7" />
+            </svg>
+          );
+        case 'patterns':
+          return (
+            <svg {...common}>
+              <path d="M2.5 6h11M2.5 10h11M6 2.5v11M10 2.5v11" />
+            </svg>
+          );
+        case 'geometric':
+          return (
+            <svg {...common}>
+              <polygon points="8,2.5 13.5,12.5 2.5,12.5" />
+            </svg>
+          );
+        case 'textures':
+          return (
+            <svg {...common}>
+              <circle cx="4.5" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="8" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="11.5" cy="4.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="6.2" cy="8" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="9.8" cy="8" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="4.5" cy="11.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="8" cy="11.5" r="0.8" fill="currentColor" stroke="none" />
+              <circle cx="11.5" cy="11.5" r="0.8" fill="currentColor" stroke="none" />
+            </svg>
+          );
+        case 'creative':
+          return (
+            <svg {...common}>
+              <path d="M8 2.3l1.4 3.6 3.6 1.4-3.6 1.4L8 12.3 6.6 8.7 3 7.3l3.6-1.4L8 2.3z" />
+            </svg>
+          );
+        default:
+          return (
+            <svg {...common}>
+              <circle cx="8" cy="8" r="5" />
+            </svg>
+          );
+      }
+    }
+
+    // =========================================================================
+    // SYNTAX HIGHLIGHTER FOR CSS, HTML+CSS & EXPORTERS
+    // =========================================================================
+    function highlightCodeTokens(text: string, keyPrefix: string): React.ReactNode[] {
+      const tokenRegex = /(rgba?\([^)]+\)|#[0-9a-fA-F]{3,8}\b|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:repeating-linear-gradient|repeating-radial-gradient|repeating-conic-gradient|linear-gradient|radial-gradient|conic-gradient|transparent|infinite|alternate|ease-in-out|ease|linear|circle|ellipse|at|from|var|rgb|rgba|hsl)\b|\b\d+(?:\.\d+)?(?:px|deg|%|rem|em|vh|vw|s|ms)?\b|[{}();:,])/g;
+      const nodes: React.ReactNode[] = [];
+      let lastIndex = 0;
+      let match: RegExpExecArray | null;
+      let idx = 0;
+
+      while ((match = tokenRegex.exec(text)) !== null) {
+        if (match.index > lastIndex) {
+          nodes.push(
+            <span key={`${keyPrefix}-t-${idx++}`} className="text-dark-on-surface">
+              {text.slice(lastIndex, match.index)}
+            </span>
+          );
+        }
+        const tok = match[0];
+        if (/^(?:rgba?\([^)]+\)|#[0-9a-fA-F]{3,8})$/i.test(tok)) {
+          nodes.push(
+            <span key={`${keyPrefix}-c-${idx++}`} className="inline-flex items-center gap-1 align-baseline text-dark-primary">
+              <span
+                className="inline-block w-2.5 h-2.5 rounded-sm border border-dark-outline-variant shrink-0 self-center"
+                style={{ backgroundColor: tok }}
+                aria-hidden="true"
+              />
+              <span>{tok}</span>
+            </span>
+          );
+        } else if (tok.startsWith('"') || tok.startsWith("'")) {
+          nodes.push(<span key={`${keyPrefix}-s-${idx++}`} className="text-dark-primary">{tok}</span>);
+        } else if (/^(?:repeating-linear-gradient|repeating-radial-gradient|repeating-conic-gradient|linear-gradient|radial-gradient|conic-gradient|var|rgb|rgba|hsl)$/.test(tok)) {
+          nodes.push(<span key={`${keyPrefix}-fn-${idx++}`} className="text-dark-secondary">{tok}</span>);
+        } else if (/^(?:transparent|infinite|alternate|ease-in-out|ease|linear|circle|ellipse|at|from)$/.test(tok)) {
+          nodes.push(<span key={`${keyPrefix}-kw-${idx++}`} className="text-dark-tertiary">{tok}</span>);
+        } else if (/^\d/.test(tok)) {
+          nodes.push(<span key={`${keyPrefix}-n-${idx++}`} className="text-dark-primary">{tok}</span>);
+        } else if (/^[{}();:,]$/.test(tok)) {
+          nodes.push(<span key={`${keyPrefix}-p-${idx++}`} className="text-dark-outline">{tok}</span>);
+        } else {
+          nodes.push(<span key={`${keyPrefix}-o-${idx++}`} className="text-dark-on-surface">{tok}</span>);
+        }
+        lastIndex = tokenRegex.lastIndex;
+      }
+
+      if (lastIndex < text.length) {
+        nodes.push(
+          <span key={`${keyPrefix}-end`} className="text-dark-on-surface">
+            {text.slice(lastIndex)}
+          </span>
+        );
+      }
+      return nodes;
+    }
+
+    function renderHighlightedLine(line: string, lineIdx: number): React.ReactNode {
+      const trimmed = line.trim();
+      if (!trimmed) return ' ';
+
+      // Comments
+      if (trimmed.startsWith('/*') || trimmed.startsWith('*') || trimmed.startsWith('//') || trimmed.startsWith('<!--')) {
+        return <span className="text-dark-outline italic">{line}</span>;
+      }
+
+      // HTML tags (<div ...>, <style>, </style>)
+      if (trimmed.startsWith('<')) {
+        const tagMatch = line.match(/^(\s*<\/?)([a-zA-Z0-9-]+)([\s\S]*?)(\/?>\s*)$/);
+        if (tagMatch) {
+          return (
+            <>
+              <span className="text-dark-outline">{tagMatch[1]}</span>
+              <span className="text-dark-secondary">{tagMatch[2]}</span>
+              {tagMatch[3] ? highlightCodeTokens(tagMatch[3], `l${lineIdx}-attr`) : null}
+              <span className="text-dark-outline">{tagMatch[4]}</span>
+            </>
+          );
+        }
+        return <span className="text-dark-secondary">{line}</span>;
+      }
+
+      // At-rules, selectors, keyframe stops
+      if (
+        trimmed.startsWith('@') ||
+        trimmed.startsWith('.') ||
+        trimmed.startsWith(':root') ||
+        /^(?:0%|50%|100%|\d+%)/.test(trimmed) ||
+        trimmed.startsWith('export ') ||
+        trimmed.startsWith('import ') ||
+        trimmed.startsWith('module.exports')
+      ) {
+        return <span className="text-dark-secondary font-medium">{highlightCodeTokens(line, `l${lineIdx}-sel`)}</span>;
+      }
+
+      // CSS property: value; or SCSS $var: value;
+      const propMatch = line.match(/^(\s*)(--[a-zA-Z0-9_-]+|\$[a-zA-Z0-9_-]+|[a-zA-Z-]+)(\s*:\s*)([\s\S]*)$/);
+      if (propMatch && !trimmed.startsWith('{') && !trimmed.startsWith('}')) {
+        return (
+          <>
+            <span>{propMatch[1]}</span>
+            <span className="text-dark-tertiary">{propMatch[2]}</span>
+            <span className="text-dark-outline">{propMatch[3]}</span>
+            {highlightCodeTokens(propMatch[4], `l${lineIdx}-val`)}
+          </>
+        );
+      }
+
+      // Continuation lines (multi-line gradient layers, braces, etc.)
+      return highlightCodeTokens(line, `l${lineIdx}-cont`);
+    }
+
+    function CodeSyntaxView({ code, wrap = false }: { code: string; wrap?: boolean }) {
+      const lines = code.split('\n');
+      return (
+        <pre
+          className={`font-mono text-mono-sm leading-relaxed text-dark-on-surface select-all ${
+            wrap ? 'whitespace-pre-wrap break-words' : 'overflow-x-auto'
+          }`}
+        >
+          {lines.map((line, i) => (
+            <div
+              key={i}
+              className={`flex items-start px-1 rounded-sm hover:bg-dark-surface-container/60 ${
+                wrap ? 'whitespace-pre-wrap break-words' : 'whitespace-pre'
+              }`}
+            >
+              <span className="text-dark-outline mr-4 select-none inline-block w-5 shrink-0 text-right tabular-nums">
+                {i + 1}
+              </span>
+              <span className="min-w-0 flex-1">{renderHighlightedLine(line, i)}</span>
+            </div>
+          ))}
+        </pre>
+      );
+    }
+
+    // =========================================================================
+    // CONTROL METADATA
+    // =========================================================================
+    const CONTROL_META: Record<ControlKey, { label: string; min: number; max: number; step: number; unit: string }> = {
+      count:     { label: 'Quantidade de elementos', min: 2, max: 6, step: 1, unit: '' },
+      size:      { label: 'Tamanho dos elementos',   min: 1, max: 80, step: 1, unit: 'px' },
+      spacing:   { label: 'Espaçamento',             min: 6, max: 96, step: 2, unit: 'px' },
+      opacity:   { label: 'Opacidade',               min: 10, max: 100, step: 1, unit: '%' },
+      rotation:  { label: 'Rotação',                 min: 0, max: 360, step: 1, unit: 'deg' },
+      angle:     { label: 'Ângulo',                  min: 0, max: 360, step: 1, unit: 'deg' },
+      intensity: { label: 'Intensidade',             min: 10, max: 100, step: 1, unit: '%' },
+      scale:     { label: 'Escala',                  min: 50, max: 200, step: 5, unit: '%' },
+      speed:     { label: 'Velocidade da animação',  min: 0, max: 12, step: 1, unit: 'x' },
+    };
+
+    // =========================================================================
+    // MAIN STUDIO APPLICATION
+    // =========================================================================
+    function App() {
+      const [activePresetId, setActivePresetId] = useState<string>('mesh-gradient');
+      const [config, setConfig] = useState<BackgroundConfig>(() => {
+        const initial = PRESETS.find(p => p.id === 'mesh-gradient') || PRESETS[0];
+        return { ...initial.defaults, colors: [...initial.defaults.colors] };
+      });
+      const [activeCategory, setActiveCategory] = useState<CategoryId | 'all'>('all');
+      const [searchQuery, setSearchQuery] = useState<string>('');
+      const [sidebarTab, setSidebarTab] = useState<SidebarTab>('styles');
+      const [aspectRatio, setAspectRatio] = useState<AspectRatio>('free');
+      const [surfaceMode, setSurfaceMode] = useState<'dark' | 'light'>('dark');
+      const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+      const [codeTab, setCodeTab] = useState<CodeTab>('css');
+      const [isCodeExpanded, setIsCodeExpanded] = useState<boolean>(true);
+      const [wrapCode, setWrapCode] = useState<boolean>(true);
+      const [copied, setCopied] = useState<boolean>(false);
+      const [mobileDrawer, setMobileDrawer] = useState<'none' | 'library' | 'inspector'>('none');
+      const [isExportModalOpen, setIsExportModalOpen] = useState<boolean>(false);
+      const [isGalleryOpen, setIsGalleryOpen] = useState<boolean>(false);
+      const [galleryTab, setGalleryTab] = useState<'templates' | 'presets'>('templates');
+      const [galleryTag, setGalleryTag] = useState<string>('Todos');
+      const [gallerySearch, setGallerySearch] = useState<string>('');
+      const [galleryCopiedId, setGalleryCopiedId] = useState<string | null>(null);
+      const [exportFormat, setExportFormat] = useState<ExportFormat>('css');
+      const [exportClassName, setExportClassName] = useState<string>('custom-background');
+      const [minifyExport, setMinifyExport] = useState<boolean>(false);
+      const [includeComments, setIncludeComments] = useState<boolean>(true);
+      const [modalCopied, setModalCopied] = useState<boolean>(false);
+
+      const [favorites, setFavorites] = useState<FavoriteItem[]>(() => {
+        try {
+          const raw = localStorage.getItem('css_bg_studio_favorites');
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      });
+
+      useEffect(() => {
+        try {
+          localStorage.setItem('css_bg_studio_favorites', JSON.stringify(favorites));
+        } catch {
+          // Sandboxed iframe fallback
+        }
+      }, [favorites]);
+
+      useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+          if (e.key === 'Escape') {
+            if (isGalleryOpen) setIsGalleryOpen(false);
+            else if (isExportModalOpen) setIsExportModalOpen(false);
+            else if (isFullscreen) setIsFullscreen(false);
+          }
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+      }, [isFullscreen, isExportModalOpen, isGalleryOpen]);
+
+      const activePreset = useMemo(
+        () => PRESETS.find(p => p.id === activePresetId) || PRESETS[0],
+        [activePresetId]
+      );
+
+      const generated = useMemo(
+        () => generateBackgroundCSS(activePreset, config, surfaceMode),
+        [activePreset, config, surfaceMode]
+      );
+
+      // Inject dynamic @keyframes for live preview animation
+      useEffect(() => {
+        const styleId = 'live-preview-keyframes';
+        let el = document.getElementById(styleId) as HTMLStyleElement | null;
+        if (!el) {
+          el = document.createElement('style');
+          el.id = styleId;
+          document.head.appendChild(el);
+        }
+        el.textContent = generated.keyframes || '';
+      }, [generated.keyframes]);
+
+      const selectPreset = useCallback((preset: PresetDefinition) => {
+        setActivePresetId(preset.id);
+        setConfig({ ...preset.defaults, colors: [...preset.defaults.colors] });
+        setMobileDrawer('none');
+      }, []);
+
+      const applyExample = useCallback((ex: CuratedExample) => {
+        setActivePresetId(ex.presetId);
+        setConfig({ ...ex.config, colors: [...ex.config.colors] });
+        if (ex.surface) setSurfaceMode(ex.surface);
+        setIsGalleryOpen(false);
+        setMobileDrawer('none');
+      }, []);
+
+      const handleReset = useCallback(() => {
+        setConfig({ ...activePreset.defaults, colors: [...activePreset.defaults.colors] });
+      }, [activePreset]);
+
+      const handleRandomize = useCallback(() => {
+        const randPreset = PRESETS[Math.floor(Math.random() * PRESETS.length)];
+        const colorCount = Math.max(randPreset.minColors, Math.min(randPreset.maxColors, randPreset.defaults.colors.length));
+        const newColors = generateHarmoniousPalette(colorCount);
+        setActivePresetId(randPreset.id);
+        setConfig({
+          ...randPreset.defaults,
+          colors: newColors,
+          angle: Math.floor(Math.random() * 360),
+          rotation: Math.floor(Math.random() * 180),
+          intensity: 50 + Math.floor(Math.random() * 45),
+          spacing: 16 + Math.floor(Math.random() * 40),
+        });
+      }, []);
+
+      const handleNewPalette = useCallback(() => {
+        setConfig(prev => ({
+          ...prev,
+          colors: generateHarmoniousPalette(prev.colors.length),
+        }));
+      }, []);
+
+      const updateColor = (idx: number, value: string) => {
+        setConfig(prev => {
+          const next = [...prev.colors];
+          next[idx] = value;
+          return { ...prev, colors: next };
+        });
+      };
+
+      const addColor = () => {
+        if (config.colors.length >= activePreset.maxColors) return;
+        const extra = generateHarmoniousPalette(1)[0];
+        setConfig(prev => ({ ...prev, colors: [...prev.colors, extra] }));
+      };
+
+      const removeColor = (idx: number) => {
+        if (config.colors.length <= activePreset.minColors) return;
+        setConfig(prev => ({
+          ...prev,
+          colors: prev.colors.filter((_, i) => i !== idx),
+        }));
+      };
+
+      const moveColor = (idx: number, dir: -1 | 1) => {
+        const target = idx + dir;
+        if (target < 0 || target >= config.colors.length) return;
+        setConfig(prev => {
+          const next = [...prev.colors];
+          const tmp = next[idx];
+          next[idx] = next[target];
+          next[target] = tmp;
+          return { ...prev, colors: next };
+        });
+      };
+
+      const toggleFavorite = () => {
+        const existing = favorites.find(
+          f => f.presetId === activePresetId && JSON.stringify(f.config) === JSON.stringify(config)
+        );
+        if (existing) {
+          setFavorites(prev => prev.filter(f => f.id !== existing.id));
+        } else {
+          const item: FavoriteItem = {
+            id: `fav-${Date.now()}`,
+            name: `${activePreset.name}`,
+            presetId: activePresetId,
+            config: { ...config, colors: [...config.colors] },
+            createdAt: Date.now(),
+          };
+          setFavorites(prev => [item, ...prev]);
+        }
+      };
+
+      const isCurrentFavorited = useMemo(
+        () => favorites.some(f => f.presetId === activePresetId && JSON.stringify(f.config) === JSON.stringify(config)),
+        [favorites, activePresetId, config]
+      );
+
+      const handleCopy = async () => {
+        const text = codeTab === 'css' ? generated.cssText : generated.htmlText;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        } catch {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        }
+      };
+
+      const handleDownload = () => {
+        const text = codeTab === 'css' ? generated.cssText : generated.htmlText;
+        const ext = codeTab === 'css' ? 'css' : 'html';
+        const blob = new Blob([text], { type: codeTab === 'css' ? 'text/css' : 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${activePreset.id}.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      const activeExporter = useMemo(
+        () => EXPORTERS.find(e => e.id === exportFormat) || EXPORTERS[0],
+        [exportFormat]
+      );
+
+      const exportModalCode = useMemo(
+        () => buildExportCode(exportFormat, activePreset, config, generated, {
+          className: exportClassName,
+          minify: minifyExport,
+          comments: includeComments,
+        }),
+        [exportFormat, activePreset, config, generated, exportClassName, minifyExport, includeComments]
+      );
+
+      const handleModalCopy = async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(exportModalCode);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = exportModalCode;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          setModalCopied(true);
+          setTimeout(() => setModalCopied(false), 1800);
+        } catch {
+          setModalCopied(true);
+          setTimeout(() => setModalCopied(false), 1800);
+        }
+      };
+
+      const handleModalDownload = () => {
+        const blob = new Blob([exportModalCode], { type: activeExporter.mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${activePreset.id}.${activeExporter.ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      const filteredPresets = useMemo(() => {
+        return PRESETS.filter(p => {
+          const matchCat = activeCategory === 'all' || p.category === activeCategory;
+          const matchQuery = !searchQuery.trim() ||
+            p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.category.toLowerCase().includes(searchQuery.toLowerCase());
+          return matchCat && matchQuery;
+        });
+      }, [activeCategory, searchQuery]);
+
+      const aspectClasses: Record<AspectRatio, string> = {
+        'free': 'w-full flex-1 self-stretch min-h-[340px]',
+        '16:9': 'w-full max-w-2xl aspect-video',
+        '4:3':  'w-full max-w-xl aspect-[4/3]',
+        '1:1':  'w-full max-w-md aspect-square',
+        '9:16': 'h-[420px] max-h-full aspect-[9/16]',
+      };
+
+      return (
+        <div className="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface">
+          {/* ===============================================================
+              TOP STUDIO TOOLBAR (3-ZONE PRO WORKBENCH)
+             =============================================================== */}
+          <header className="sticky top-0 z-30 h-12 shrink-0 px-gutter-sm sm:px-gutter-lg border-b border-dark-outline-variant bg-dark-surface-container-low/95 backdrop-blur-sm flex items-center justify-between gap-gutter-xs sm:gap-gutter-md">
+            {/* Left: Studio Mark + Title */}
+            <div className="flex items-center gap-gutter-sm min-w-0">
+              <div className="w-7 h-7 rounded bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center shrink-0 text-dark-tertiary">
+                <StudioIcon name="logo" className="w-4 h-4" />
+              </div>
+              <h1 className="hidden lg:block font-headline text-headline-md text-dark-on-surface whitespace-nowrap tracking-tight" data-design-text-token="headline-md">
+                CSS Background Studio
+              </h1>
+            </div>
+
+            {/* Center: Active Preset Telemetry */}
+            <div className="hidden xl:flex items-center gap-gutter-sm px-gutter-md py-1 rounded-full bg-dark-surface-container-lowest border border-dark-outline-variant">
+              <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: config.colors[0] || '#4D8EFF' }} aria-hidden="true" />
+              <span className="font-label text-label-sm text-dark-on-surface">{activePreset.name}</span>
+              <span className="text-dark-outline">·</span>
+              <span className="font-mono text-mono-sm text-dark-on-surface-variant">{activePreset.category}</span>
+              {config.speed > 0 && (
+                <>
+                  <span className="text-dark-outline">·</span>
+                  <span className="font-mono text-mono-sm text-dark-tertiary">{config.speed}x</span>
+                </>
+              )}
+            </div>
+
+            {/* Right: Ghost Action Groups + Primary Export */}
+            <div className="flex items-center gap-1 sm:gap-gutter-xs shrink-0">
+              <button
+                type="button"
+                onClick={() => setMobileDrawer(d => d === 'library' ? 'none' : 'library')}
+                className="lg:hidden inline-flex items-center gap-1 px-2 py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm whitespace-nowrap"
+              >
+                <StudioIcon name="palette" className="w-3.5 h-3.5" />
+                <span>Estilos</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileDrawer(d => d === 'inspector' ? 'none' : 'inspector')}
+                className="lg:hidden inline-flex items-center gap-1 px-2 py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-sm whitespace-nowrap"
+              >
+                <StudioIcon name="sliders" className="w-3.5 h-3.5" />
+                <span>Ajustes</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsGalleryOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 w-7 h-7 md:w-auto md:h-8 md:px-2.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change"
+                title="Abrir galeria de presets e templates"
+                aria-label="Abrir galeria de presets e templates"
+              >
+                <StudioIcon name="gallery" className="w-3.5 h-3.5 text-dark-primary" />
+                <span className="hidden xl:inline font-label text-label-lg" data-design-text-token="label-lg">Templates</span>
+              </button>
+
+              <button
+                data-component-id="button-with-icon"
+                data-component-type="button"
+                data-component-variant="with-icon"
+                type="button"
+                onClick={handleRandomize}
+                className="inline-flex items-center justify-center gap-1.5 w-7 h-7 md:w-auto md:h-8 md:px-2.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change"
+                title="Gerar composição aleatória"
+              >
+                <StudioIcon name="shuffle" className="w-3.5 h-3.5 text-dark-secondary" />
+                <span className="hidden xl:inline font-label text-label-lg" data-design-text-token="label-lg">Aleatorizar</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNewPalette}
+                className="hidden md:inline-flex items-center justify-center gap-1.5 h-8 px-2.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change"
+                title="Gerar nova combinação de cores"
+              >
+                <StudioIcon name="wand" className="w-3.5 h-3.5 text-dark-tertiary" />
+                <span className="hidden xl:inline font-label text-label-lg" data-design-text-token="label-lg">Nova Paleta</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleReset}
+                className="inline-flex items-center justify-center gap-1.5 w-7 h-7 md:w-auto md:h-8 md:px-2.5 rounded text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high transition-colors duration-state-change"
+                title="Redefinir configurações"
+              >
+                <StudioIcon name="reset" className="w-3.5 h-3.5" />
+                <span className="hidden xl:inline font-label text-label-lg" data-design-text-token="label-lg">Redefinir</span>
+              </button>
+
+              <span className="hidden sm:block w-px h-4 bg-dark-outline-variant mx-1" aria-hidden="true" />
+
+              <button
+                type="button"
+                onClick={toggleFavorite}
+                aria-label={isCurrentFavorited ? 'Remover dos favoritos' : 'Salvar nos favoritos'}
+                className={`inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded transition-colors duration-state-change ${
+                  isCurrentFavorited
+                    ? 'bg-dark-secondary-container/40 text-dark-secondary'
+                    : 'text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high'
+                }`}
+              >
+                <StudioIcon name="bookmark" className="w-4 h-4" filled={isCurrentFavorited} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsExportModalOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 w-7 h-7 md:w-auto md:h-8 md:px-gutter-md rounded bg-dark-primary text-dark-on-primary hover:opacity-90 transition-opacity font-label text-label-lg"
+                title="Abrir exportador de código"
+              >
+                <StudioIcon name="export" className="w-3.5 h-3.5" />
+                <span className="hidden md:inline" data-design-text-token="label-lg">Exportar</span>
+              </button>
+            </div>
+          </header>
+
+          {/* ===============================================================
+              MAIN 3-COLUMN WORKBENCH
+             =============================================================== */}
+          <div className="flex-1 flex flex-col lg:flex-row min-h-0 relative">
+            {mobileDrawer !== 'none' && (
+              <div
+                className="fixed inset-0 top-12 z-30 bg-dark-surface-container-lowest/60 backdrop-blur-[1px] lg:hidden"
+                onClick={() => setMobileDrawer('none')}
+                aria-hidden="true"
+              />
+            )}
+
+            {/* -------------------------------------------------------------
+                A) LEFT SIDEBAR — BIBLIOTECA DE BACKGROUNDS (2-COL GRID)
+               ------------------------------------------------------------- */}
+            <aside className={`${mobileDrawer === 'library' ? 'flex fixed top-12 bottom-0 left-0 z-40 w-72 max-w-[85vw] shadow-2xl overscroll-contain' : 'hidden'} lg:flex lg:sticky lg:top-12 lg:h-[calc(100vh-3rem)] lg:w-72 shrink-0 flex-col bg-dark-surface-container-low border-r border-dark-outline-variant`}>
+              <div className="p-gutter-md border-b border-dark-outline-variant flex flex-col gap-gutter-sm">
+                <div role="tablist" aria-label="Navegação da biblioteca" className="grid grid-cols-3 p-0.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant gap-0.5">
+                  <button
+                    role="tab"
+                    aria-selected={sidebarTab === 'styles'}
+                    onClick={() => setSidebarTab('styles')}
+                    className={`py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change ${
+                      sidebarTab === 'styles' ? 'bg-dark-surface-container-high text-dark-primary' : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                    }`}
+                  >
+                    Estilos
+                  </button>
+                  <button
+                    role="tab"
+                    aria-selected={sidebarTab === 'examples'}
+                    onClick={() => setSidebarTab('examples')}
+                    className={`py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change ${
+                      sidebarTab === 'examples' ? 'bg-dark-surface-container-high text-dark-secondary' : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                    }`}
+                  >
+                    Exemplos
+                  </button>
+                  <button
+                    role="tab"
+                    aria-selected={sidebarTab === 'favorites'}
+                    onClick={() => setSidebarTab('favorites')}
+                    className={`py-1 rounded-sm font-label text-label-sm transition-colors duration-state-change ${
+                      sidebarTab === 'favorites' ? 'bg-dark-surface-container-high text-dark-tertiary' : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                    }`}
+                  >
+                    Salvos ({favorites.length})
+                  </button>
+                </div>
+
+                {sidebarTab === 'styles' && (
+                  <>
+                    <div className="relative flex items-center">
+                      <StudioIcon name="search" className="w-3.5 h-3.5 text-dark-on-surface-variant absolute left-2.5 pointer-events-none" />
+                      <input
+                        type="search"
+                        value={searchQuery}
+                        onChange={e => setSearchQuery(e.target.value)}
+                        placeholder="Filtrar estilos..."
+                        className="w-full pl-8 pr-gutter-sm py-1.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-sm focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                      />
+                    </div>
+
+                    <div className="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveCategory('all')}
+                        className={`px-2 py-1 rounded-sm font-label text-label-sm whitespace-nowrap shrink-0 transition-colors ${
+                          activeCategory === 'all'
+                            ? 'bg-dark-primary text-dark-on-primary'
+                            : 'bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface'
+                        }`}
+                      >
+                        Todos
+                      </button>
+                      {CATEGORIES.map(cat => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => setActiveCategory(cat.id)}
+                          className={`px-2 py-1 rounded-sm font-label text-label-sm whitespace-nowrap shrink-0 transition-colors ${
+                            activeCategory === cat.id
+                              ? 'bg-dark-primary text-dark-on-primary'
+                              : 'bg-dark-surface-container text-dark-on-surface-variant hover:text-dark-on-surface'
+                          }`}
+                        >
+                          {cat.label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              {/* Sidebar Swatch Grid */}
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-gutter-md flex flex-col gap-gutter-lg">
+                {sidebarTab === 'styles' && (
+                  CATEGORIES.filter(c => activeCategory === 'all' || c.id === activeCategory).map(cat => {
+                    const items = filteredPresets.filter(p => p.category === cat.id);
+                    if (items.length === 0) return null;
+                    return (
+                      <section key={cat.id} className="flex flex-col gap-gutter-sm">
+                        <div className="flex items-center justify-between px-0.5">
+                          <div className="flex items-center gap-1.5">
+                            <StudioIcon name={cat.id} className="w-3.5 h-3.5 text-dark-tertiary" />
+                            <h2 className="font-title text-title-sm text-dark-on-surface-variant">{cat.label}</h2>
+                          </div>
+                          <span className="font-mono text-mono-sm text-dark-outline">{items.length}</span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2">
+                          {items.map(preset => {
+                            const isSelected = preset.id === activePresetId;
+                            const thumbGen = generateBackgroundCSS(preset, { ...preset.defaults, speed: 0 }, 'dark');
+                            return (
+                              <button
+                                key={preset.id}
+                                type="button"
+                                onClick={() => selectPreset(preset)}
+                                className={`group flex flex-col gap-1.5 p-1.5 rounded border text-left transition-all duration-state-change ${
+                                  isSelected
+                                    ? 'bg-dark-surface-container-high border-dark-primary'
+                                    : 'bg-dark-surface-container border-dark-outline-variant/40 hover:border-dark-outline-variant'
+                                }`}
+                              >
+                                <div
+                                  className="w-full aspect-[16/10] rounded-sm border border-dark-outline-variant/50 overflow-hidden"
+                                  style={toReactStyle(thumbGen)}
+                                  aria-hidden="true"
+                                />
+                                <div className="font-body text-body-sm truncate text-dark-on-surface px-0.5">{preset.name}</div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </section>
+                    );
+                  })
+                )}
+
+                {sidebarTab === 'examples' && (
+                  <div className="flex flex-col gap-gutter-sm">
+                    <div className="flex items-center justify-between gap-gutter-xs">
+                      <p className="font-body text-body-sm text-dark-on-surface-variant">
+                        Templates prontos para aplicar.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => { setGalleryTab('templates'); setIsGalleryOpen(true); }}
+                        className="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-sm bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary hover:border-dark-primary font-label text-label-sm whitespace-nowrap shrink-0 transition-colors"
+                      >
+                        <StudioIcon name="gallery" className="w-3 h-3" />
+                        <span>Ver galeria</span>
+                      </button>
+                    </div>
+                    {CURATED_EXAMPLES.map(ex => {
+                      const preset = PRESETS.find(p => p.id === ex.presetId) || PRESETS[0];
+                      const thumbGen = generateBackgroundCSS(preset, { ...ex.config, speed: 0 }, ex.surface || 'dark');
+                      return (
+                        <button
+                          key={ex.id}
+                          type="button"
+                          onClick={() => applyExample(ex)}
+                          className="w-full flex flex-col gap-gutter-xs p-gutter-sm rounded bg-dark-surface-container border border-dark-outline-variant hover:border-dark-secondary text-left transition-colors"
+                        >
+                          <div className="w-full h-16 rounded-sm border border-dark-outline-variant" style={toReactStyle(thumbGen)} />
+                          <div className="flex items-center justify-between gap-gutter-xs">
+                            <span className="font-label text-label-lg text-dark-on-surface truncate">{ex.title}</span>
+                            <span className="px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-tertiary shrink-0">{ex.tag}</span>
+                          </div>
+                          <div className="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">{ex.subtitle}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {sidebarTab === 'favorites' && (
+                  <div className="flex flex-col gap-gutter-sm">
+                    {favorites.length === 0 ? (
+                      <div className="p-gutter-lg rounded bg-dark-surface-container border border-dark-outline-variant text-center flex flex-col items-center gap-gutter-xs">
+                        <StudioIcon name="bookmark" className="w-6 h-6 text-dark-outline" />
+                        <p className="font-body text-body-sm text-dark-on-surface-variant">
+                          Nenhum background salvo ainda. Clique no marcador no topo para salvar.
+                        </p>
+                      </div>
+                    ) : (
+                      favorites.map(fav => {
+                        const preset = PRESETS.find(p => p.id === fav.presetId) || PRESETS[0];
+                        const thumbGen = generateBackgroundCSS(preset, { ...fav.config, speed: 0 }, 'dark');
+                        return (
+                          <div
+                            key={fav.id}
+                            className="flex items-center gap-gutter-sm p-1.5 rounded bg-dark-surface-container border border-dark-outline-variant"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActivePresetId(fav.presetId);
+                                setConfig({ ...fav.config, colors: [...fav.config.colors] });
+                              }}
+                              className="flex items-center gap-gutter-sm flex-1 min-w-0 text-left"
+                            >
+                              <div className="w-10 h-8 rounded-sm shrink-0 border border-dark-outline-variant" style={toReactStyle(thumbGen)} />
+                              <div className="min-w-0">
+                                <div className="font-label text-label-lg text-dark-on-surface truncate">{fav.name}</div>
+                                <div className="font-mono text-mono-sm text-dark-on-surface-variant">{fav.config.colors.length} cores</div>
+                              </div>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setFavorites(prev => prev.filter(f => f.id !== fav.id))}
+                              aria-label="Excluir favorito"
+                              className="w-7 h-7 rounded flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error"
+                            >
+                              <StudioIcon name="trash" className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                )}
+              </div>
+            </aside>
+
+            {/* -------------------------------------------------------------
+                B) CENTER AREA — UNOBSTRUCTED PREVIEW STAGE + FLOATING HUD
+               ------------------------------------------------------------- */}
+            <main className="flex-1 flex flex-col min-w-0 bg-dark-surface-container-lowest">
+              {/* Live Preview Canvas + Floating Bottom HUD Dock */}
+              <div className={`relative flex-1 p-gutter-md sm:p-gutter-xl pb-16 flex flex-col items-center justify-center min-h-[380px] overflow-hidden ${surfaceMode === 'light' && activePreset.supportsSurfaceToggle ? 'checkerboard-backdrop-light' : 'checkerboard-backdrop'}`}>
+                <div
+                  className={`${aspectClasses[aspectRatio]} rounded-lg border border-dark-outline-variant shadow-2xl relative overflow-hidden transition-all duration-surface-enter`}
+                  style={toReactStyle(generated)}
+                  role="img"
+                  aria-label={`Pré-visualização ao vivo do estilo ${activePreset.name}`}
+                />
+
+                {/* Floating Bottom-Center Preview HUD Dock */}
+                <div className="absolute bottom-gutter-md left-1/2 -translate-x-1/2 max-w-[calc(100%-24px)] px-2 py-1 rounded-full bg-dark-surface-container-low/90 backdrop-blur-md border border-dark-outline-variant shadow-xl flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <div className="flex items-center gap-0.5">
+                    {(['free', '16:9', '4:3', '1:1', '9:16'] as AspectRatio[]).map(ratio => (
+                      <button
+                        key={ratio}
+                        type="button"
+                        onClick={() => setAspectRatio(ratio)}
+                        className={`px-2 py-1 rounded-full font-mono text-mono-sm whitespace-nowrap transition-colors ${
+                          aspectRatio === ratio
+                            ? 'bg-dark-primary text-dark-on-primary'
+                            : 'text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high'
+                        }`}
+                      >
+                        {ratio === 'free' ? 'Livre' : ratio}
+                      </button>
+                    ))}
+                  </div>
+
+                  {activePreset.supportsSurfaceToggle && (
+                    <>
+                      <span className="w-px h-4 bg-dark-outline-variant shrink-0" aria-hidden="true" />
+                      <button
+                        type="button"
+                        onClick={() => setSurfaceMode(m => m === 'dark' ? 'light' : 'dark')}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-dark-on-surface font-label text-label-sm hover:bg-dark-surface-container-high whitespace-nowrap shrink-0"
+                        title="Alternar base clara/escura"
+                      >
+                        <StudioIcon name={surfaceMode === 'dark' ? 'moon' : 'sun'} className="w-3.5 h-3.5 text-dark-tertiary" />
+                        <span className="hidden sm:inline">{surfaceMode === 'dark' ? 'Escura' : 'Clara'}</span>
+                      </button>
+                    </>
+                  )}
+
+                  <span className="w-px h-4 bg-dark-outline-variant shrink-0" aria-hidden="true" />
+
+                  <button
+                    data-component-id="button-icon"
+                    data-component-type="button"
+                    data-component-variant="icon"
+                    type="button"
+                    onClick={() => setIsFullscreen(true)}
+                    aria-label="Visualizar em tela cheia"
+                    title="Tela cheia"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-sm whitespace-nowrap shrink-0"
+                  >
+                    <StudioIcon name="fullscreen" className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Tela cheia</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* =============================================================
+                  3. EDITOR DE CÓDIGO CSS (PAINEL INFERIOR EXPANSÍVEL)
+                 ============================================================= */}
+              <section className="border-t border-dark-outline-variant bg-dark-surface-container-low flex flex-col">
+                <div className="px-gutter-lg py-2 border-b border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div className="flex items-center gap-gutter-md">
+                    <button
+                      type="button"
+                      onClick={() => setIsCodeExpanded(v => !v)}
+                      className="inline-flex items-center gap-1.5 font-title text-title-sm text-dark-on-surface hover:text-dark-primary"
+                    >
+                      <StudioIcon name={isCodeExpanded ? 'chevronDown' : 'chevronRight'} className="w-3.5 h-3.5 text-dark-tertiary" />
+                      <span>CSS Code</span>
+                    </button>
+
+                    <div role="tablist" aria-label="Formato do código" className="inline-flex p-0.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant gap-0.5">
+                      <button
+                        role="tab"
+                        aria-selected={codeTab === 'css'}
+                        onClick={() => setCodeTab('css')}
+                        className={`px-gutter-sm py-0.5 rounded-sm font-label text-label-sm ${
+                          codeTab === 'css' ? 'bg-dark-surface-container-high text-dark-on-surface' : 'text-dark-on-surface-variant'
+                        }`}
+                      >
+                        CSS
+                      </button>
+                      <button
+                        role="tab"
+                        aria-selected={codeTab === 'html'}
+                        onClick={() => setCodeTab('html')}
+                        className={`px-gutter-sm py-0.5 rounded-sm font-label text-label-sm ${
+                          codeTab === 'html' ? 'bg-dark-surface-container-high text-dark-on-surface' : 'text-dark-on-surface-variant'
+                        }`}
+                      >
+                        HTML + CSS
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-gutter-sm">
+                    <button
+                      type="button"
+                      onClick={() => setWrapCode(v => !v)}
+                      aria-pressed={wrapCode}
+                      title="Alternar quebra de linha"
+                      className={`hidden sm:inline-flex items-center gap-1 px-gutter-sm py-1 rounded border font-label text-label-sm whitespace-nowrap shrink-0 transition-colors ${
+                        wrapCode
+                          ? 'bg-dark-surface-container-high border-dark-outline text-dark-on-surface'
+                          : 'bg-dark-surface-container border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface'
+                      }`}
+                    >
+                      <span>Quebra</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setIsExportModalOpen(true)}
+                      title="Exportadores"
+                      aria-label="Abrir exportadores de código"
+                      className="inline-flex items-center gap-1.5 px-gutter-sm sm:px-gutter-md py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-sm whitespace-nowrap shrink-0"
+                    >
+                      <StudioIcon name="code" className="w-3.5 h-3.5 text-dark-tertiary" />
+                      <span className="hidden sm:inline">Exportadores</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleDownload}
+                      className="inline-flex items-center gap-1.5 px-gutter-sm sm:px-gutter-md py-1 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-sm whitespace-nowrap shrink-0"
+                    >
+                      <StudioIcon name="download" className="w-3.5 h-3.5 text-dark-secondary" />
+                      <span>Baixar .{codeTab === 'css' ? 'css' : 'html'}</span>
+                    </button>
+
+                    <button
+                      data-component-id="button-primary"
+                      data-component-type="button"
+                      data-component-variant="primary"
+                      type="button"
+                      onClick={handleCopy}
+                      className="inline-flex items-center gap-1.5 px-gutter-md py-1 rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm transition-opacity whitespace-nowrap shrink-0"
+                    >
+                      <StudioIcon name={copied ? 'check' : 'copy'} className="w-3.5 h-3.5" />
+                      <span data-design-text-token="label-sm">{copied ? 'Copiado!' : 'Copiar código'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {isCodeExpanded && (
+                  <div className="p-gutter-md bg-dark-surface-container-lowest max-h-56 overflow-y-auto overscroll-contain">
+                    <CodeSyntaxView code={codeTab === 'css' ? generated.cssText : generated.htmlText} wrap={wrapCode} />
+                  </div>
+                )}
+              </section>
+            </main>
+
+            {/* -------------------------------------------------------------
+                C) RIGHT SIDEBAR — PAINEL DE CUSTOMIZAÇÃO
+               ------------------------------------------------------------- */}
+            <aside className={`${mobileDrawer === 'inspector' ? 'flex fixed top-12 bottom-0 right-0 z-40 w-80 max-w-[85vw] shadow-2xl overscroll-contain' : 'hidden'} lg:flex lg:sticky lg:top-12 lg:h-[calc(100vh-3rem)] lg:w-80 shrink-0 flex-col bg-dark-surface-container-low border-l border-dark-outline-variant overflow-y-auto overscroll-contain`}>
+              <div className="p-gutter-lg border-b border-dark-outline-variant">
+                <div className="flex items-center justify-between gap-gutter-sm mb-1">
+                  <h2 className="font-headline text-headline-md text-dark-on-surface">{activePreset.name}</h2>
+                  <span className="font-mono text-mono-sm text-dark-tertiary">{activePreset.category}</span>
+                </div>
+                <p className="font-body text-body-sm text-dark-on-surface-variant">{activePreset.description}</p>
+              </div>
+
+              <div className="p-gutter-lg flex flex-col gap-gutter-xl">
+                {/* Colors Section */}
+                <section className="flex flex-col gap-gutter-sm">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-label text-label-sm uppercase tracking-wider text-dark-outline">Paleta de Cores</h3>
+                    <div className="flex items-center gap-gutter-xs">
+                      <button
+                        type="button"
+                        onClick={handleNewPalette}
+                        className="px-2 py-0.5 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-tertiary hover:bg-dark-surface-container-high font-label text-label-sm"
+                        title="Gerar combinação de cores"
+                      >
+                        Combinar
+                      </button>
+                      {config.colors.length < activePreset.maxColors && (
+                        <button
+                          type="button"
+                          onClick={addColor}
+                          aria-label="Adicionar cor"
+                          className="w-6 h-6 rounded-sm bg-dark-surface-container border border-dark-outline-variant text-dark-primary hover:bg-dark-surface-container-high flex items-center justify-center"
+                        >
+                          <StudioIcon name="plus" className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    {config.colors.map((hex, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-1.5 p-1 rounded bg-dark-surface-container border border-dark-outline-variant/60"
+                      >
+                        <input
+                          type="color"
+                          value={hex.length === 7 ? hex : '#3B82F6'}
+                          onChange={e => updateColor(idx, e.target.value.toUpperCase())}
+                          aria-label={`Seletor de cor ${idx + 1}`}
+                          className="w-6 h-6 rounded-sm shrink-0"
+                        />
+                        <input
+                          type="text"
+                          value={hex}
+                          onChange={e => updateColor(idx, e.target.value.toUpperCase())}
+                          maxLength={7}
+                          aria-label={`Código hexadecimal ${idx + 1}`}
+                          className="w-full min-w-0 px-2 py-1 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant/60 text-dark-on-surface font-mono text-mono-sm focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"
+                        />
+                        <div className="flex items-center shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => moveColor(idx, -1)}
+                            disabled={idx === 0}
+                            aria-label="Mover cor para cima"
+                            className="w-6 h-6 rounded-sm flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface disabled:opacity-25"
+                          >
+                            <StudioIcon name="arrowUp" className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => moveColor(idx, 1)}
+                            disabled={idx === config.colors.length - 1}
+                            aria-label="Mover cor para baixo"
+                            className="w-6 h-6 rounded-sm flex items-center justify-center text-dark-on-surface-variant hover:text-dark-on-surface disabled:opacity-25"
+                          >
+                            <StudioIcon name="arrowDown" className="w-3.5 h-3.5" />
+                          </button>
+                          {config.colors.length > activePreset.minColors && (
+                            <button
+                              type="button"
+                              onClick={() => removeColor(idx)}
+                              aria-label="Remover cor"
+                              className="w-6 h-6 rounded-sm flex items-center justify-center text-dark-on-surface-variant hover:text-dark-error"
+                            >
+                              <StudioIcon name="close" className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {!activePreset.supportsSurfaceToggle && (
+                    <div className="flex items-center justify-between gap-gutter-sm pt-1">
+                      <span className="font-label text-label-sm text-dark-on-surface-variant">Cor base (fundo)</span>
+                      <div className="flex items-center gap-gutter-xs">
+                        <input
+                          type="color"
+                          value={config.baseColor}
+                          onChange={e => setConfig(prev => ({ ...prev, baseColor: e.target.value.toUpperCase() }))}
+                          aria-label="Cor base de fundo"
+                          className="w-6 h-6 rounded-sm"
+                        />
+                        <span className="font-mono text-mono-sm text-dark-on-surface">{config.baseColor}</span>
+                      </div>
+                    </div>
+                  )}
+                </section>
+
+                {/* Dynamic Property Sliders */}
+                <section className="flex flex-col gap-gutter-md pt-gutter-md border-t border-dark-outline-variant">
+                  <h3 className="font-label text-label-sm uppercase tracking-wider text-dark-outline">Propriedades</h3>
+                  {activePreset.controls.map(key => {
+                    const meta = CONTROL_META[key];
+                    const val = config[key];
+                    return (
+                      <label
+                        key={key}
+                        data-component-id="slider-continuous"
+                        data-component-type="slider"
+                        data-component-variant="continuous"
+                        className="flex flex-col gap-1.5"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">
+                            {meta.label}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant/60 font-mono text-mono-sm tabular-nums text-dark-tertiary" data-design-text-token="mono-sm">
+                            {val}{meta.unit}
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={meta.min}
+                          max={meta.max}
+                          step={meta.step}
+                          value={val}
+                          onChange={e => setConfig(prev => ({ ...prev, [key]: Number(e.target.value) }))}
+                        />
+                      </label>
+                    );
+                  })}
+                </section>
+              </div>
+
+              <div className="mt-auto px-gutter-lg py-gutter-md border-t border-dark-outline-variant bg-dark-surface-container-lowest/60 flex items-center justify-between gap-gutter-sm">
+                <span className="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+                  {config.colors.length} cores · {activePreset.controls.length} controles
+                </span>
+                <span className="font-mono text-mono-sm text-dark-outline">CSS puro</span>
+              </div>
+            </aside>
+          </div>
+
+          {/* ===============================================================
+              FULLSCREEN PREVIEW OVERLAY
+             =============================================================== */}
+          {isFullscreen && (
+            <div className="fixed inset-0 z-50 flex flex-col" style={toReactStyle(generated)}>
+              <div className="p-gutter-lg flex items-center justify-between">
+                <div className="px-gutter-md py-1.5 rounded-full bg-dark-surface-container-lowest/90 backdrop-blur-md border border-dark-outline-variant flex items-center gap-gutter-sm">
+                  <span className="font-headline text-title-sm text-dark-on-surface">{activePreset.name}</span>
+                  <span className="font-mono text-mono-sm text-dark-tertiary">Tela cheia</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsFullscreen(false)}
+                  className="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-dark-surface-container-lowest/90 backdrop-blur-md border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-lg"
+                >
+                  <StudioIcon name="exitFullscreen" className="w-4 h-4" />
+                  <span>Sair (ESC)</span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* ===============================================================
+              CSS CODE EXPORT MODAL & EXPORTERS
+             =============================================================== */}
+          {isExportModalOpen && (
+            <div
+              className="fixed inset-0 z-50 bg-dark-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-gutter-lg"
+              onClick={() => setIsExportModalOpen(false)}
+            >
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="export-modal-title"
+                onClick={e => e.stopPropagation()}
+                className="w-full max-w-3xl max-h-[90vh] flex flex-col rounded-xl bg-dark-surface-container-low border border-dark-outline-variant shadow-2xl overflow-hidden"
+              >
+                {/* Modal Header */}
+                <div className="px-gutter-xl py-gutter-lg border-b border-dark-outline-variant flex items-center justify-between gap-gutter-md bg-dark-surface-container-low">
+                  <div className="flex items-center gap-gutter-md min-w-0">
+                    <div className="w-8 h-8 rounded bg-dark-surface-container-high border border-dark-outline-variant flex items-center justify-center shrink-0 text-dark-primary">
+                      <StudioIcon name="export" className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-gutter-sm">
+                        <h2 id="export-modal-title" className="font-headline text-headline-md text-dark-on-surface truncate">
+                          Exportar Código
+                        </h2>
+                        <span className="hidden sm:inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-dark-surface-container-high border border-dark-outline-variant font-mono text-mono-sm text-dark-tertiary">
+                          {activePreset.name}
+                        </span>
+                      </div>
+                      <p className="font-body text-body-sm text-dark-on-surface-variant truncate">
+                        {activeExporter.desc}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setIsExportModalOpen(false)}
+                    aria-label="Fechar modal de exportação"
+                    className="w-8 h-8 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high flex items-center justify-center shrink-0"
+                  >
+                    <StudioIcon name="close" className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Exporter Format Tabs */}
+                <div className="px-gutter-xl py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low">
+                  <div role="tablist" aria-label="Formatos de exportação" className="flex flex-wrap gap-gutter-xs">
+                    {EXPORTERS.map(exp => {
+                      const active = exportFormat === exp.id;
+                      return (
+                        <button
+                          key={exp.id}
+                          role="tab"
+                          type="button"
+                          aria-selected={active}
+                          onClick={() => setExportFormat(exp.id)}
+                          className={`inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded font-label text-label-sm border transition-colors duration-state-change ${
+                            active
+                              ? 'bg-dark-primary-container/20 border-dark-primary text-dark-primary'
+                              : 'bg-dark-surface-container border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high'
+                          }`}
+                        >
+                          <StudioIcon name="code" className="w-3.5 h-3.5" />
+                          <span>{exp.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Exporter Options + Swatch */}
+                <div className="px-gutter-xl py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div className="flex flex-wrap items-center gap-gutter-md">
+                    <label className="flex items-center gap-gutter-xs">
+                      <span className="font-label text-label-sm text-dark-on-surface-variant">Classe:</span>
+                      <input
+                        type="text"
+                        value={exportClassName}
+                        onChange={e => setExportClassName(e.target.value)}
+                        placeholder="studio-bg"
+                        className="w-36 px-gutter-sm py-1 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface focus:outline-none focus:border-dark-primary"
+                      />
+                    </label>
+
+                    <button
+                      type="button"
+                      onClick={() => setMinifyExport(v => !v)}
+                      aria-pressed={minifyExport}
+                      className={`inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-sm border font-label text-label-sm transition-colors ${
+                        minifyExport
+                          ? 'bg-dark-secondary-container border-dark-secondary text-dark-on-secondary-container'
+                          : 'bg-dark-surface-container-lowest border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface'
+                      }`}
+                    >
+                      <StudioIcon name="compress" className="w-3.5 h-3.5" />
+                      <span>Minificar</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setIncludeComments(v => !v)}
+                      aria-pressed={includeComments}
+                      className={`inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-sm border font-label text-label-sm transition-colors ${
+                        includeComments
+                          ? 'bg-dark-surface-container-high border-dark-tertiary text-dark-tertiary'
+                          : 'bg-dark-surface-container-lowest border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface'
+                      }`}
+                    >
+                      <StudioIcon name="comment" className="w-3.5 h-3.5" />
+                      <span>Comentários</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center gap-gutter-sm">
+                    <div
+                      className="w-10 h-7 rounded-sm border border-dark-outline-variant shrink-0"
+                      style={toReactStyle(generated)}
+                      aria-hidden="true"
+                    />
+                    <span className="px-gutter-sm py-0.5 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface-variant">
+                      .{activeExporter.ext}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Code Output */}
+                <div className="flex-1 min-h-[220px] max-h-[42vh] overflow-y-auto p-gutter-xl bg-dark-surface-container-lowest">
+                  <CodeSyntaxView code={exportModalCode} />
+                </div>
+
+                {/* Modal Footer */}
+                <div className="px-gutter-xl py-gutter-md border-t border-dark-outline-variant bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div className="flex items-center gap-gutter-md font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+                    <span>{exportModalCode.split('\n').length} linhas</span>
+                    <span>•</span>
+                    <span>{new Blob([exportModalCode]).size} bytes</span>
+                  </div>
+
+                  <div className="flex items-center gap-gutter-sm">
+                    <button
+                      type="button"
+                      onClick={handleModalDownload}
+                      className="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-lg"
+                    >
+                      <StudioIcon name="download" className="w-4 h-4 text-dark-secondary" />
+                      <span>Baixar .{activeExporter.ext}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleModalCopy}
+                      className="inline-flex items-center gap-1.5 px-gutter-lg py-1.5 rounded bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-lg transition-opacity"
+                    >
+                      <StudioIcon name={modalCopied ? 'check' : 'copy'} className="w-4 h-4" />
+                      <span>{modalCopied ? 'Copiado!' : 'Copiar código'}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* =================================================================
+              PRESET GALLERY & TEMPLATES MODAL
+             ================================================================= */}
+          {isGalleryOpen && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="gallery-modal-title"
+              className="fixed inset-0 z-50 bg-dark-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-gutter-md sm:p-gutter-xl"
+              onClick={e => {
+                if (e.target === e.currentTarget) setIsGalleryOpen(false);
+              }}
+            >
+              <div className="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-xl bg-dark-surface border border-dark-outline-variant shadow-2xl overflow-hidden">
+                {/* Gallery Header */}
+                <div className="px-gutter-xl py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+                  <div className="flex items-center gap-gutter-sm">
+                    <div className="w-8 h-8 rounded bg-dark-primary-container/20 border border-dark-primary/40 flex items-center justify-center text-dark-primary shrink-0">
+                      <StudioIcon name="gallery" className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h2 id="gallery-modal-title" className="font-title text-title-lg text-dark-on-surface">
+                        Galeria de Presets & Templates
+                      </h2>
+                      <p className="font-body text-body-sm text-dark-on-surface-variant">
+                        Explore composições prontas por caso de uso ou navegue pelos 24 estilos base.
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setIsGalleryOpen(false)}
+                    aria-label="Fechar galeria de presets e templates"
+                    className="w-8 h-8 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high flex items-center justify-center shrink-0"
+                  >
+                    <StudioIcon name="close" className="w-4 h-4" />
+                  </button>
+                </div>
+
+                {/* Gallery Tabs + Search + Filter Chips */}
+                <div className="px-gutter-xl py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container flex flex-col gap-gutter-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-gutter-md">
+                    <div role="tablist" aria-label="Modo da galeria" className="inline-flex p-0.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant gap-0.5">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={galleryTab === 'templates'}
+                        onClick={() => { setGalleryTab('templates'); setGalleryTag('Todos'); }}
+                        className={`px-gutter-md py-1 rounded-sm font-label text-label-sm transition-colors ${
+                          galleryTab === 'templates'
+                            ? 'bg-dark-surface-container-high text-dark-primary'
+                            : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                        }`}
+                      >
+                        Templates Prontos ({CURATED_EXAMPLES.length})
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={galleryTab === 'presets'}
+                        onClick={() => { setGalleryTab('presets'); setGalleryTag('Todos'); }}
+                        className={`px-gutter-md py-1 rounded-sm font-label text-label-sm transition-colors ${
+                          galleryTab === 'presets'
+                            ? 'bg-dark-surface-container-high text-dark-tertiary'
+                            : 'text-dark-on-surface-variant hover:text-dark-on-surface'
+                        }`}
+                      >
+                        Todos os Estilos ({PRESETS.length})
+                      </button>
+                    </div>
+
+                    <div className="relative flex items-center w-full sm:w-64">
+                      <StudioIcon name="search" className="w-3.5 h-3.5 text-dark-on-surface-variant absolute left-2.5 pointer-events-none" />
+                      <input
+                        type="search"
+                        value={gallerySearch}
+                        onChange={e => setGallerySearch(e.target.value)}
+                        placeholder="Buscar template ou estilo..."
+                        className="w-full pl-8 pr-gutter-sm py-1.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant text-dark-on-surface placeholder:text-dark-outline font-body text-body-sm focus:border-dark-primary focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                    {(galleryTab === 'templates'
+                      ? ['Todos', ...TEMPLATE_TAGS]
+                      : ['Todos', ...CATEGORIES.map(c => c.label)]
+                    ).map(chip => {
+                      const active = galleryTag === chip;
+                      return (
+                        <button
+                          key={chip}
+                          type="button"
+                          onClick={() => setGalleryTag(chip)}
+                          className={`px-2.5 py-1 rounded-sm font-label text-label-sm whitespace-nowrap shrink-0 border transition-colors ${
+                            active
+                              ? 'bg-dark-primary text-dark-on-primary border-dark-primary'
+                              : 'bg-dark-surface-container-lowest border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface'
+                          }`}
+                        >
+                          {chip}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Gallery Grid */}
+                <div className="flex-1 overflow-y-auto p-gutter-xl bg-dark-surface-container-lowest">
+                  {galleryTab === 'templates' ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+                      {CURATED_EXAMPLES.filter(ex => {
+                        const matchTag = galleryTag === 'Todos' || ex.tag === galleryTag;
+                        const q = gallerySearch.trim().toLowerCase();
+                        const matchSearch = !q || ex.title.toLowerCase().includes(q) || ex.subtitle.toLowerCase().includes(q) || ex.tag.toLowerCase().includes(q) || ex.presetId.toLowerCase().includes(q);
+                        return matchTag && matchSearch;
+                      }).map(ex => {
+                        const preset = PRESETS.find(p => p.id === ex.presetId) || PRESETS[0];
+                        const thumbGen = generateBackgroundCSS(preset, { ...ex.config, speed: 0 }, ex.surface || 'dark');
+                        const fullGen = generateBackgroundCSS(preset, ex.config, ex.surface || 'dark');
+                        const isCopied = galleryCopiedId === ex.id;
+                        return (
+                          <div
+                            key={ex.id}
+                            className="group flex flex-col rounded-lg bg-dark-surface-container border border-dark-outline-variant hover:border-dark-primary/70 overflow-hidden transition-colors"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => applyExample(ex)}
+                              className="relative w-full aspect-[16/10] border-b border-dark-outline-variant overflow-hidden text-left focus:outline-none"
+                              style={toReactStyle(thumbGen)}
+                              aria-label={`Aplicar template ${ex.title}`}
+                            >
+                              <span className="absolute top-2 left-2 px-2 py-0.5 rounded-sm bg-dark-surface-container-lowest/85 backdrop-blur-sm border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">
+                                {ex.tag}
+                              </span>
+                              <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm opacity-0 group-hover:opacity-100 transition-opacity">
+                                Aplicar
+                              </span>
+                            </button>
+
+                            <div className="p-gutter-md flex flex-col gap-gutter-xs flex-1 justify-between">
+                              <div>
+                                <div className="flex items-center justify-between gap-gutter-xs">
+                                  <h3 className="font-title text-title-sm text-dark-on-surface truncate">{ex.title}</h3>
+                                  <span className="font-mono text-mono-sm text-dark-tertiary shrink-0">{preset.name}</span>
+                                </div>
+                                <p className="font-body text-body-sm text-dark-on-surface-variant mt-0.5 line-clamp-2">
+                                  {ex.subtitle}
+                                </p>
+                              </div>
+
+                              <div className="pt-gutter-xs border-t border-dark-outline-variant/60 flex items-center justify-between gap-gutter-sm">
+                                <div className="flex items-center gap-1" aria-label="Paleta do template">
+                                  {ex.config.colors.map((c, idx) => (
+                                    <span
+                                      key={idx}
+                                      className="w-3 h-3 rounded-full border border-dark-outline-variant"
+                                      style={{ backgroundColor: c }}
+                                      title={c}
+                                    />
+                                  ))}
+                                </div>
+
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      try { navigator.clipboard.writeText(fullGen.cssText); } catch {}
+                                      setGalleryCopiedId(ex.id);
+                                      setTimeout(() => setGalleryCopiedId(curr => curr === ex.id ? null : curr), 1600);
+                                    }}
+                                    className="inline-flex items-center gap-1 px-2 py-1 rounded-sm bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface-variant hover:text-dark-on-surface hover:bg-dark-surface-container-high font-label text-label-sm transition-colors"
+                                  >
+                                    <StudioIcon name={isCopied ? 'check' : 'copy'} className="w-3 h-3 text-dark-tertiary" />
+                                    <span>{isCopied ? 'Copiado!' : 'CSS'}</span>
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    onClick={() => applyExample(ex)}
+                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-dark-primary text-dark-on-primary hover:opacity-90 font-label text-label-sm transition-opacity"
+                                  >
+                                    <span>Usar</span>
+                                  </button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+                      {PRESETS.filter(p => {
+                        const catObj = CATEGORIES.find(c => c.id === p.category);
+                        const matchCat = galleryTag === 'Todos' || (catObj && catObj.label === galleryTag);
+                        const q = gallerySearch.trim().toLowerCase();
+                        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+                        return matchCat && matchSearch;
+                      }).map(preset => {
+                        const thumbGen = generateBackgroundCSS(preset, { ...preset.defaults, speed: 0 }, 'dark');
+                        const isSelected = preset.id === activePresetId;
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() => { selectPreset(preset); setIsGalleryOpen(false); }}
+                            className={`group flex flex-col rounded-lg border text-left overflow-hidden transition-colors ${
+                              isSelected
+                                ? 'bg-dark-surface-container-high border-dark-primary'
+                                : 'bg-dark-surface-container border-dark-outline-variant hover:border-dark-primary/70'
+                            }`}
+                          >
+                            <div
+                              className="w-full aspect-[16/10] border-b border-dark-outline-variant relative"
+                              style={toReactStyle(thumbGen)}
+                            >
+                              <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded-sm bg-dark-surface-container-lowest/85 backdrop-blur-sm border border-dark-outline-variant font-mono text-mono-sm text-dark-tertiary">
+                                {preset.category}
+                              </span>
+                            </div>
+                            <div className="p-gutter-sm flex flex-col gap-1">
+                              <span className="font-title text-title-sm text-dark-on-surface truncate">{preset.name}</span>
+                              <span className="font-body text-body-sm text-dark-on-surface-variant line-clamp-2">{preset.description}</span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const rootEl = document.getElementById('root');
+    if (rootEl) {
+      ReactDOM.createRoot(rootEl).render(<App />);
+    }
+  </script>
+  <script>
+    (function () {
+      var src = document.getElementById('app-tsx').textContent;
+      var out = Babel.transform(src, {
+        filename: 'App.tsx',
+        presets: [['react', { runtime: 'classic' }], 'typescript']
+      }).code;
+      (0, eval)(out);
+    })();
+  </script>
+
+
+</body></html>
